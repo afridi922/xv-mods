@@ -3,26 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XV Mods — App Mods Showcase &amp; Download Hub</title>
-  <meta name="description" content="XV Mods is a fast, modern showcase and download hub for curated app mods, custom themes, changelogs, and enhanced community builds." />
-  <meta name="keywords" content="XV Mods, app mods, mod showcase, download hub, custom themes, app builds, changelogs" />
+  <title>XV Mods — Liquid Glass App Mods Showcase &amp; Download Hub</title>
+  <meta name="description" content="XV Mods is a fast, modern Liquid Glass showcase and download hub for curated app mods, custom themes, changelogs, and direct download mirrors." />
+  <meta name="keywords" content="XV Mods, app mods, mod showcase, download hub, liquid glass UI, custom themes, changelogs" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#080b11" />
-  <!-- Canonical & SEO URL (live GitHub Pages URL; update if you attach a custom domain later) -->
+  <meta name="theme-color" content="#04060d" />
   <link rel="canonical" href="https://afridi922.github.io/xv-mods/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='36' y2='36' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2300E5FF'/%3E%3Cstop offset='1' stop-color='%237C5CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Cpath d='M9 11L14.5 25M14.5 11L9 25M18 11L22.5 25L27 11' stroke='%2308101A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='36' y2='36' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2322D3EE'/%3E%3Cstop offset='0.5' stop-color='%230A84FF'/%3E%3Cstop offset='1' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Cpath d='M9 11L14.5 25M14.5 11L9 25M18 11L22.5 25L27 11' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="XV Mods" />
   <meta property="og:title" content="XV Mods — App Mods Showcase &amp; Download Hub" />
-  <meta property="og:description" content="Discover curated app mods, changelogs, SHA-256 checksums, and fast direct download mirrors on XV Mods." />
+  <meta property="og:description" content="Discover curated app mods, changelogs, SHA-256 checksums, and fast direct download mirrors in a Liquid Glass showcase." />
   <meta property="og:url" content="https://afridi922.github.io/xv-mods/" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="XV Mods — App Mods Showcase &amp; Download Hub" />
-  <meta name="twitter:description" content="Discover curated app mods, changelogs, SHA-256 checksums, and fast direct download mirrors on XV Mods." />
+  <meta name="twitter:description" content="Discover curated app mods, changelogs, SHA-256 checksums, and fast direct download mirrors in a Liquid Glass showcase." />
 
   <!-- Structured Data for Google Search -->
   <script type="application/ld+json">
@@ -32,159 +31,189 @@
       "name": "XV Mods",
       "alternateName": "XVMods",
       "url": "https://afridi922.github.io/xv-mods/",
-      "description": "Showcase and download hub for curated app mods, custom themes, and changelogs."
+      "description": "Liquid Glass showcase and download hub for curated app mods, custom themes, and changelogs."
     }
   </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <!-- Ambient Background -->
-  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
-  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <!-- Hidden SVG Filter for Subtle Liquid Glass Edge Refraction (Chromium) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="lg-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.014 0.018" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise" />
+        <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
 
-  <!-- Header -->
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Vivid Liquid Aurora Wallpaper Backdrop (makes glass visibly refract color & light) -->
+  <div class="aurora-stage" aria-hidden="true">
+    <div class="aurora aurora--blue"></div>
+    <div class="aurora aurora--cyan"></div>
+    <div class="aurora aurora--violet"></div>
+    <div class="aurora aurora--rose"></div>
+    <div class="aurora aurora--emerald"></div>
+    <div class="prism-ribbon"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <!-- Detached Floating Liquid Glass Header (Capsule Nav + Glass Orbs) -->
   <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="XV Mods Home">
+    <div class="header-inner">
+      <!-- Brand Glass Capsule -->
+      <a href="#top" class="glass-surface glass-pill brand" aria-label="XV Mods Home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="xvGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00E5FF" />
-                <stop offset="1" stop-color="#7C5CFF" />
+                <stop stop-color="#22D3EE" />
+                <stop offset="0.5" stop-color="#0A84FF" />
+                <stop offset="1" stop-color="#8B5CF6" />
               </linearGradient>
             </defs>
-            <rect width="36" height="36" rx="10" fill="url(#xvGrad)" />
-            <path d="M9 11L14.5 25M14.5 11L9 25M18 11L22.5 25L27 11" stroke="#08101A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <rect width="36" height="36" rx="11" fill="url(#xvGrad)" />
+            <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="10.25" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" />
+            <path d="M9 11.2L14.2 24.8M14.2 11.2L9 24.8M17.8 11.2L22.3 24.8L26.8 11.2" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </span>
         <span class="brand-text">XV <span>Mods</span></span>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#catalog" class="nav-link">Catalog</a>
-        <a href="#updates" class="nav-link">Updates</a>
-        <a href="#request" class="nav-link">Request</a>
-        <a href="#faq" class="nav-link">FAQ</a>
+      <!-- Center Floating Pill Tab Bar with Sliding Liquid Lens -->
+      <nav class="glass-surface glass-pill nav-capsule" aria-label="Main navigation" id="navCapsule">
+        <span class="nav-lens" id="navLens" aria-hidden="true"></span>
+        <a href="#collections" class="nav-link" data-nav="collections">Collections</a>
+        <a href="#catalog" class="nav-link active" data-nav="catalog">Catalog</a>
+        <a href="#updates" class="nav-link" data-nav="updates">Releases</a>
+        <a href="#request" class="nav-link" data-nav="request">Request</a>
+        <a href="#faq" class="nav-link" data-nav="faq">FAQ</a>
       </nav>
 
+      <!-- Detached Floating Glass Controls & Orbs -->
       <div class="header-actions">
-        <button type="button" class="search-trigger" id="headerSearchBtn" aria-label="Search mods">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span class="search-trigger-text">Search mods...</span>
-          <kbd>Ctrl K</kbd>
+        <button type="button" class="glass-surface glass-pill search-trigger" id="headerSearchBtn" aria-label="Open quick search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">Search</span>
+          <kbd>&#8984;K</kbd>
         </button>
 
-        <button type="button" class="btn btn-secondary btn-sm add-mod-btn" id="openManageBtn" title="Add or export mods">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <button type="button" class="glass-btn glass-btn--primary add-mod-btn" id="openManageBtn" title="Add or export mods">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           <span>Add Mod</span>
         </button>
 
-        <button type="button" class="icon-btn" id="savedDrawerBtn" aria-label="Saved mods" title="Saved Mods">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <button type="button" class="glass-surface glass-orb" id="savedDrawerBtn" aria-label="Saved mods" title="Saved Mods">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
           <span class="badge-dot hidden" id="savedCountBadge">0</span>
         </button>
 
-        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle theme">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-        </button>
-
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <!-- Liquid Glass Sliding Theme Toggle -->
+        <button type="button" class="glass-surface theme-switch" id="themeToggleBtn" aria-label="Toggle light or dark glass theme" title="Toggle glass mode">
+          <span class="theme-switch-thumb" aria-hidden="true">
+            <svg class="icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
         </button>
       </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu" hidden>
-      <a href="#catalog" class="mobile-nav-link">Catalog</a>
-      <a href="#updates" class="mobile-nav-link">Updates</a>
-      <a href="#request" class="mobile-nav-link">Request a Mod</a>
-      <a href="#faq" class="mobile-nav-link">FAQ</a>
-      <button type="button" class="mobile-nav-link mobile-manage-btn" id="mobileManageBtn">+ Add / Export Mods</button>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
+    <!-- Hero Showcase -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="eyebrow">
+          <div class="glass-surface glass-pill eyebrow">
             <span class="pulse-dot"></span>
-            <span>Curated Builds · Updated Daily</span>
+            <span>Liquid Glass Edition</span>
+            <span class="eyebrow-sep">·</span>
+            <span class="eyebrow-accent">Updated Daily</span>
           </div>
+
           <h1 class="hero-title">
-            Discover &amp; Download <span class="gradient-text">Enhanced App Mods</span>
+            Discover Mods in <span class="liquid-text">Pure Liquid Glass</span>
           </h1>
           <p class="hero-subtitle">
-            XV Mods showcases clean, tested mod versions with changelogs, feature breakdowns, and fast direct download mirrors—all in one place.
+            XV Mods brings curated app builds, rich visual changelogs, SHA-256 verification, and fast direct mirrors into one luminous showcase.
           </p>
 
-          <!-- Live Search Box -->
-          <div class="hero-search">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <!-- Spotlight Capsule Search -->
+          <div class="glass-surface hero-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input
               type="search"
               id="mainSearchInput"
-              placeholder="Search apps, features, or categories (e.g. PixelTune, AMOLED, Audio)..."
+              placeholder="Search apps, features, or tags (AMOLED, Audio, No Ads)..."
               autocomplete="off"
               aria-label="Search app mods"
             />
             <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" aria-label="Clear search">&times;</button>
-            <button type="button" class="btn btn-primary btn-sm" id="heroSearchGo">Browse</button>
+            <button type="button" class="magic-btn" id="heroSearchGo">
+              <span>Explore</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
           </div>
 
           <div class="quick-tags" aria-label="Quick filter tags">
-            <span class="quick-tags-label">Popular:</span>
-            <button type="button" class="quick-tag" data-quick-tag="AMOLED">AMOLED</button>
-            <button type="button" class="quick-tag" data-quick-tag="No Ads">No Ads</button>
-            <button type="button" class="quick-tag" data-quick-tag="Audio">Audio</button>
-            <button type="button" class="quick-tag" data-quick-tag="Photo">Photo</button>
-            <button type="button" class="quick-tag" data-quick-tag="Tools">Tools</button>
+            <span class="quick-tags-label">Quick filter:</span>
+            <button type="button" class="glass-chip" data-quick-tag="AMOLED">AMOLED</button>
+            <button type="button" class="glass-chip" data-quick-tag="No Ads">No Ads</button>
+            <button type="button" class="glass-chip" data-quick-tag="Audio">Audio</button>
+            <button type="button" class="glass-chip" data-quick-tag="Photo">Photo</button>
+            <button type="button" class="glass-chip" data-quick-tag="120fps">120fps</button>
           </div>
 
-          <div class="stats-row">
-            <div class="stat-item">
-              <strong id="statTotalMods">12</strong>
-              <span>App Mods</span>
+          <!-- 2x2 / 4-col Translucent Glass Metric Tiles (Fintech-inspired) -->
+          <div class="metric-tiles">
+            <div class="glass-surface metric-tile">
+              <span class="metric-label">Catalog</span>
+              <strong id="statTotalMods" class="tabular">12</strong>
+              <span class="metric-sub">Curated Builds</span>
             </div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div class="stat-item">
-              <strong id="statTotalDownloads">0</strong>
-              <span>Downloads</span>
+            <div class="glass-surface metric-tile">
+              <span class="metric-label">Community</span>
+              <strong id="statTotalDownloads" class="tabular">0</strong>
+              <span class="metric-sub">Downloads</span>
             </div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div class="stat-item">
-              <strong>SHA-256</strong>
-              <span>Checksum Ready</span>
+            <div class="glass-surface metric-tile">
+              <span class="metric-label">Integrity</span>
+              <strong class="tabular">SHA-256</strong>
+              <span class="metric-sub">Checksum Ready</span>
             </div>
-            <div class="stat-divider" aria-hidden="true"></div>
-            <div class="stat-item">
-              <strong>v2026</strong>
-              <span>Fast Mirrors</span>
+            <div class="glass-surface metric-tile">
+              <span class="metric-label">Uptime</span>
+              <strong class="tabular">24/7</strong>
+              <span class="metric-sub">Global CDN</span>
             </div>
           </div>
         </div>
 
-        <!-- Featured Spotlight Card -->
-        <aside class="spotlight-card" id="spotlightCard" aria-label="Featured Mod Spotlight">
-          <!-- Populated dynamically by app.js -->
+        <!-- Right Hero: Floating Liquid Glass Featured Spotlight Panel -->
+        <aside class="spotlight-stage" id="spotlightStage" aria-label="Featured Mod Spotlight">
+          <div class="spotlight-backlight" id="spotlightGlow" aria-hidden="true"></div>
+          <div class="glass-surface glass-panel spotlight-card" id="spotlightCard">
+            <!-- Populated dynamically by app.js -->
+          </div>
         </aside>
       </div>
     </section>
 
-    <!-- Trending Top 3 Strip -->
-    <section class="trending-section">
+    <!-- Top Charts Strip -->
+    <section class="trending-section reveal">
       <div class="container">
-        <div class="trending-header">
-          <span class="pill pill-accent">Top Trending</span>
-          <span class="trending-sub">Most downloaded builds this week</span>
+        <div class="strip-head">
+          <span class="glass-surface glass-pill strip-badge">Top Charts</span>
+          <span class="strip-sub">Most downloaded builds this week</span>
         </div>
         <div class="trending-grid" id="trendingGrid">
           <!-- Populated dynamically -->
@@ -192,28 +221,72 @@
       </div>
     </section>
 
-    <!-- Catalog Section -->
+    <!-- Curated Collections Glass Bento -->
+    <section class="section section-compact reveal" id="collections">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Curated Collections</h2>
+            <p class="section-desc">Handpicked mod bundles — tap any glass card to filter instantly.</p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <button type="button" class="glass-surface bento-card bento-card--cyan" data-collection-tag="AMOLED">
+            <div class="bento-tint" aria-hidden="true"></div>
+            <span class="bento-kicker">Visual Pack</span>
+            <h3>AMOLED &amp; Dark UI</h3>
+            <p>True-black themes and battery-friendly minimal builds for OLED displays.</p>
+            <span class="bento-link">Explore pack &rarr;</span>
+          </button>
+
+          <button type="button" class="glass-surface bento-card bento-card--blue" data-collection-tag="No Ads">
+            <div class="bento-tint" aria-hidden="true"></div>
+            <span class="bento-kicker">Pure Experience</span>
+            <h3>Zero-Clutter Apps</h3>
+            <p>Streamlined daily apps focused on speed, calm visuals, and zero noise.</p>
+            <span class="bento-link">Explore pack &rarr;</span>
+          </button>
+
+          <button type="button" class="glass-surface bento-card bento-card--amber" data-collection-tag="Photo">
+            <div class="bento-tint" aria-hidden="true"></div>
+            <span class="bento-kicker">Creator Suite</span>
+            <h3>Photo, Video &amp; LUTs</h3>
+            <p>Full-resolution editing pipelines, film grading, and 60fps exports.</p>
+            <span class="bento-link">Explore pack &rarr;</span>
+          </button>
+
+          <button type="button" class="glass-surface bento-card bento-card--violet" data-collection-tag="Games">
+            <div class="bento-tint" aria-hidden="true"></div>
+            <span class="bento-kicker">Gaming Lounge</span>
+            <h3>120Hz &amp; Shaders</h3>
+            <p>High-refresh presets, controller tuning, and retro CRT shader shells.</p>
+            <span class="bento-link">Explore pack &rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalog -->
     <section class="section" id="catalog">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Mod Catalog</h2>
-            <p class="section-desc">Explore showcase builds with transparent version info, mod highlights, and download options.</p>
+            <h2 class="section-title">App Mod Catalog</h2>
+            <p class="section-desc">Liquid Glass showcase cards with specs, checksums, and mirror downloads.</p>
           </div>
-          <div class="catalog-meta">
-            <span class="results-count" id="resultsCount">Showing 12 mods</span>
-          </div>
+          <span class="glass-surface glass-pill results-count tabular" id="resultsCount">12 mods</span>
         </div>
 
-        <!-- Filter & Controls Toolbar -->
+        <!-- Floating Glass Filter Bar -->
         <div class="toolbar">
           <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Filter by category">
             <!-- Populated dynamically -->
           </div>
 
           <div class="toolbar-right">
-            <label class="select-wrap" aria-label="Sort mods">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+            <label class="glass-surface glass-pill select-wrap" aria-label="Sort mods">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
               <select id="sortSelect">
                 <option value="popular">Most Popular</option>
                 <option value="recent">Recently Updated</option>
@@ -222,15 +295,21 @@
               </select>
             </label>
 
-            <div class="view-toggle" role="group" aria-label="Layout view">
+            <div class="glass-surface glass-pill view-toggle" role="group" aria-label="Layout view">
               <button type="button" class="view-btn active" id="viewGridBtn" aria-label="Grid view" title="Grid view">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
               </button>
               <button type="button" class="view-btn" id="viewListBtn" aria-label="List view" title="List view">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- Active Filter Banner -->
+        <div class="glass-surface active-filter-bar hidden" id="activeFilterBar">
+          <span id="activeFilterText"></span>
+          <button type="button" class="glass-chip" id="clearActiveFilterBtn">Clear &times;</button>
         </div>
 
         <!-- Mods Grid -->
@@ -239,24 +318,24 @@
         </div>
 
         <!-- Empty State -->
-        <div class="empty-state hidden" id="emptyState">
+        <div class="glass-surface empty-state hidden" id="emptyState">
           <div class="empty-icon" aria-hidden="true">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
           </div>
           <h3>No matching mods found</h3>
           <p>Try a different keyword or reset your active filters.</p>
-          <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+          <button type="button" class="glass-btn glass-btn--primary" id="resetFiltersBtn">Reset Filters</button>
         </div>
       </div>
     </section>
 
-    <!-- Latest Updates Section -->
-    <section class="section section-alt" id="updates">
+    <!-- Latest Releases Feed -->
+    <section class="section reveal" id="updates">
       <div class="container">
         <div class="section-head">
           <div>
             <h2 class="section-title">Latest Releases</h2>
-            <p class="section-desc">Fresh version drops and changelog notes from the XV Mods catalog.</p>
+            <p class="section-desc">Fresh version drops and changelog highlights from the hub.</p>
           </div>
         </div>
 
@@ -266,36 +345,36 @@
       </div>
     </section>
 
-    <!-- Request a Mod Section -->
-    <section class="section" id="request">
+    <!-- Request a Mod -->
+    <section class="section reveal" id="request">
       <div class="container">
-        <div class="request-card">
+        <div class="glass-surface glass-panel request-card">
           <div class="request-copy">
-            <span class="pill pill-accent">Community Requests</span>
+            <span class="glass-surface glass-pill strip-badge">Community Requests</span>
             <h2>Missing an App Mod?</h2>
             <p>
-              Submit a request with the app name, desired version, and mod features you want. Requests are saved locally in this demo—connect the form to Formspree, Supabase, or your backend when deploying.
+              Drop the app name, target version, and features you want. Requests save locally in this demo—wire Formspree, Supabase, or a Worker API when you're ready for live submissions.
             </p>
             <div class="request-perks">
-              <div><span class="check-dot">&#10003;</span> Fast review &amp; changelog tracking</div>
-              <div><span class="check-dot">&#10003;</span> Easy JSON/JS catalog management in <code>mods.js</code></div>
-              <div><span class="check-dot">&#10003;</span> Ready for custom mirror URLs &amp; checksums</div>
+              <div><span class="check-dot">&#10003;</span> No-code <strong>+ Add Mod</strong> builder &amp; <code>mods.js</code> export</div>
+              <div><span class="check-dot">&#10003;</span> Built-in SHA-256 hash display &amp; copy</div>
+              <div><span class="check-dot">&#10003;</span> Shareable deep links (<code>?mod=id</code>) for every app</div>
             </div>
           </div>
 
           <form class="request-form" id="requestForm">
             <div class="form-row">
               <label for="reqAppName">App Name *</label>
-              <input type="text" id="reqAppName" required placeholder="e.g. PixelTune Studio" />
+              <input class="glass-input" type="text" id="reqAppName" required placeholder="e.g. PixelTune Studio" />
             </div>
             <div class="form-grid-2">
               <div class="form-row">
                 <label for="reqVersion">Version (optional)</label>
-                <input type="text" id="reqVersion" placeholder="e.g. v3.2.0" />
+                <input class="glass-input" type="text" id="reqVersion" placeholder="e.g. v3.2.0" />
               </div>
               <div class="form-row">
                 <label for="reqCategory">Category</label>
-                <select id="reqCategory">
+                <select class="glass-input" id="reqCategory">
                   <option value="Media & Audio">Media &amp; Audio</option>
                   <option value="Photo & Video">Photo &amp; Video</option>
                   <option value="Productivity">Productivity</option>
@@ -307,41 +386,41 @@
             </div>
             <div class="form-row">
               <label for="reqFeatures">Requested Mod Features *</label>
-              <textarea id="reqFeatures" rows="3" required placeholder="AMOLED dark mode, cleaner UI, custom presets..."></textarea>
+              <textarea class="glass-input" id="reqFeatures" rows="3" required placeholder="AMOLED dark mode, cleaner UI, custom presets..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-block">Submit Mod Request</button>
+            <button type="submit" class="magic-btn btn-block">Submit Mod Request</button>
             <p class="form-footnote" id="savedRequestsNote"></p>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="section section-alt" id="faq">
+    <!-- FAQ -->
+    <section class="section reveal" id="faq">
       <div class="container faq-container">
         <div class="section-head center">
           <div>
             <h2 class="section-title">Frequently Asked Questions</h2>
-            <p class="section-desc">Everything you need to know about using and customizing XV Mods.</p>
+            <p class="section-desc">Everything you need to know about customizing and running XV Mods.</p>
           </div>
         </div>
 
         <div class="faq-list" id="faqList">
-          <details class="faq-item" open>
-            <summary>How do I add my own apps and real download links?</summary>
-            <p>Open <code>mods.js</code> and edit or append objects inside <code>MODS_DATA</code>. Each item has fields for <code>name</code>, <code>version</code>, <code>size</code>, <code>features</code>, <code>changelog</code>, <code>sha256</code>, and <code>downloadUrl</code> (plus backup mirrors).</p>
+          <details class="glass-surface faq-item" open>
+            <summary>How do I add real apps and download links?</summary>
+            <p>Click <strong>+ Add Mod</strong> in the floating header (or edit <code>mods.js</code> directly), enter the app details + hosted download URL, and click <strong>Export mods.js</strong> to replace the file in your repo.</p>
           </details>
-          <details class="faq-item">
-            <summary>Are these sample download buttons live files?</summary>
-            <p>No—this starter template ships with fictional sample app entries and a demo download progress dialog. Replace each entry's <code>downloadUrl</code> with your own hosted, authorized build link before publishing.</p>
+          <details class="glass-surface faq-item">
+            <summary>How does Quick Search work?</summary>
+            <p>Press <code>Ctrl + K</code> / <code>&#8984;K</code> (or tap Search in the floating bar) anywhere on the site to open the translucent Spotlight search palette with arrow-key navigation.</p>
           </details>
-          <details class="faq-item">
-            <summary>How do visitors verify downloaded files?</summary>
-            <p>Every detail modal includes a dedicated SHA-256 checksum row with one-click copy so users can confirm file integrity after downloading.</p>
+          <details class="glass-surface faq-item">
+            <summary>Can I share a direct link to a single app mod?</summary>
+            <p>Yes! Open any mod card and click <strong>Share</strong> to copy its direct link (e.g. <code>?mod=pixeltune-studio</code>). Visitors land straight on that app's Liquid Glass detail sheet.</p>
           </details>
-          <details class="faq-item">
-            <summary>Does XV Mods work smoothly on mobile devices?</summary>
-            <p>Yes. The layout, search modal, category pills, grid/list switcher, saved drawer, and download dialog are all responsive and touch-friendly.</p>
+          <details class="glass-surface faq-item">
+            <summary>Are the starter mod cards live downloads?</summary>
+            <p>No—the starter catalog contains fictional placeholder entries. Replace each entry's <code>downloadUrl</code> with your own hosted, authorized build link before sharing publicly.</p>
           </details>
         </div>
       </div>
@@ -350,95 +429,134 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <a href="#top" class="brand">
-          <span class="brand-mark brand-mark-sm" aria-hidden="true">
-            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="36" height="36" rx="10" fill="url(#xvGrad)" />
-              <path d="M9 11L14.5 25M14.5 11L9 25M18 11L22.5 25L27 11" stroke="#08101A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </span>
-          <span class="brand-text">XV <span>Mods</span></span>
-        </a>
-        <p class="footer-disclaimer">
-          Modern showcase &amp; download hub template. Sample listings are placeholders—only publish authorized builds you own or have permission to distribute.
-        </p>
-      </div>
+    <div class="container glass-surface footer-shell">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#top" class="brand brand-plain">
+            <span class="brand-mark brand-mark-sm" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="36" height="36" rx="11" fill="url(#xvGrad)" />
+                <path d="M9 11.2L14.2 24.8M14.2 11.2L9 24.8M17.8 11.2L22.3 24.8L26.8 11.2" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="brand-text">XV <span>Mods</span></span>
+          </a>
+          <p class="footer-disclaimer">
+            Liquid Glass showcase &amp; download hub template. Sample listings are placeholders—only publish authorized builds you own or have permission to distribute.
+          </p>
+        </div>
 
-      <div class="footer-links">
-        <div>
-          <h4>Explore</h4>
-          <a href="#catalog">All Mods</a>
-          <a href="#updates">Latest Updates</a>
-          <a href="#request">Request a Mod</a>
-        </div>
-        <div>
-          <h4>Resources</h4>
-          <a href="#faq">FAQ</a>
-          <a href="#catalog" id="footerSavedLink">Saved Mods</a>
-          <a href="#top">Back to Top</a>
+        <div class="footer-links">
+          <div>
+            <h4>Explore</h4>
+            <a href="#collections">Collections</a>
+            <a href="#catalog">Catalog</a>
+            <a href="#updates">Releases</a>
+            <a href="#request">Request</a>
+          </div>
+          <div>
+            <h4>Resources</h4>
+            <a href="#faq">FAQ</a>
+            <a href="#catalog" id="footerSavedLink">Saved Mods</a>
+            <a href="#top">Back to Top</a>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="container footer-bottom">
-      <span>&copy; 2026 XV Mods. Built as a customizable static frontend.</span>
-      <span class="mono">Template v1.0</span>
+      <div class="footer-bottom">
+        <span>&copy; 2026 XV Mods.</span>
+        <span class="mono">Liquid Glass UI · v4.0</span>
+      </div>
     </div>
   </footer>
 
-  <!-- App Detail Modal -->
-  <div class="modal-backdrop hidden" id="detailModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
-    <div class="modal detail-modal" id="detailModal">
-      <button type="button" class="modal-close" id="closeDetailModal" aria-label="Close modal">&times;</button>
-      <div id="detailModalContent">
-        <!-- Populated dynamically -->
+  <!-- Mobile Floating Capsule Bottom Bar + Detached Search Orb -->
+  <div class="mobile-dock" aria-label="Mobile navigation">
+    <nav class="glass-surface glass-pill mobile-dock-pill">
+      <a href="#top" class="mb-item active">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="#catalog" class="mb-item">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Apps</span>
+      </a>
+      <button type="button" class="mb-item" id="mbSavedBtn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+        <span>Saved</span>
+      </button>
+      <button type="button" class="mb-item" id="mbAddBtn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>Add</span>
+      </button>
+    </nav>
+    <button type="button" class="glass-surface glass-orb mobile-search-orb" id="mbSearchBtn" aria-label="Search mods">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+  </div>
+
+  <!-- Spotlight Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop hidden" id="cmdBackdrop" role="dialog" aria-modal="true" aria-label="Quick search command palette">
+    <div class="glass-surface glass-panel cmd-modal">
+      <div class="cmd-input-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmdInput" placeholder="Search or jump to any app mod..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+      <div class="cmd-footer">
+        <span><kbd>&uarr;</kbd> <kbd>&darr;</kbd> navigate</span>
+        <span><kbd>Enter</kbd> open</span>
+        <span><kbd>Esc</kbd> close</span>
       </div>
     </div>
   </div>
 
-  <!-- Download Simulation Modal -->
+  <!-- App Detail Modal -->
+  <div class="modal-backdrop hidden" id="detailModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="glass-surface glass-panel modal detail-modal" id="detailModal">
+      <button type="button" class="glass-surface glass-orb modal-close" id="closeDetailModal" aria-label="Close modal">&times;</button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Download Modal -->
   <div class="modal-backdrop hidden" id="downloadModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
-    <div class="modal download-modal">
-      <button type="button" class="modal-close" id="closeDownloadModal" aria-label="Close download dialog">&times;</button>
-      <div id="downloadModalContent">
-        <!-- Populated dynamically -->
-      </div>
+    <div class="glass-surface glass-panel modal download-modal">
+      <button type="button" class="glass-surface glass-orb modal-close" id="closeDownloadModal" aria-label="Close download dialog">&times;</button>
+      <div id="downloadModalContent"></div>
     </div>
   </div>
 
   <!-- Saved Mods Drawer -->
   <div class="drawer-backdrop hidden" id="savedDrawerBackdrop">
-    <aside class="drawer" role="dialog" aria-modal="true" aria-label="Saved mods drawer">
+    <aside class="glass-surface glass-panel drawer" role="dialog" aria-modal="true" aria-label="Saved mods drawer">
       <div class="drawer-head">
         <h3>Saved Mods</h3>
-        <button type="button" class="icon-btn" id="closeSavedDrawer" aria-label="Close saved drawer">&times;</button>
+        <button type="button" class="glass-surface glass-orb" style="width:34px;height:34px;" id="closeSavedDrawer" aria-label="Close saved drawer">&times;</button>
       </div>
-      <div class="drawer-body" id="savedDrawerBody">
-        <!-- Populated dynamically -->
-      </div>
+      <div class="drawer-body" id="savedDrawerBody"></div>
     </aside>
   </div>
 
   <!-- Add / Manage Mods Modal -->
   <div class="modal-backdrop hidden" id="manageModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
-    <div class="modal manage-modal">
-      <button type="button" class="modal-close" id="closeManageModal" aria-label="Close manage modal">&times;</button>
+    <div class="glass-surface glass-panel modal manage-modal">
+      <button type="button" class="glass-surface glass-orb modal-close" id="closeManageModal" aria-label="Close manage modal">&times;</button>
       <div class="manage-head">
-        <span class="pill pill-accent">Owner Builder</span>
+        <span class="glass-surface glass-pill strip-badge">Owner Builder</span>
         <h2 id="manageModalTitle">Add &amp; Export Mods</h2>
-        <p>Add a new app mod here to preview it live on the site. Click <strong>Export mods.js</strong> to download the updated catalog file and push it to GitHub/Cloudflare.</p>
+        <p>Add a new app mod to preview it live in Liquid Glass. Click <strong>Export mods.js</strong> to download the updated catalog file and publish it to GitHub or Cloudflare.</p>
       </div>
 
       <form class="manage-form" id="addModForm">
         <div class="form-grid-2">
           <div class="form-row">
             <label for="newModName">App Name *</label>
-            <input type="text" id="newModName" required placeholder="e.g. XV Player Pro" />
+            <input class="glass-input" type="text" id="newModName" required placeholder="e.g. XV Player Pro" />
           </div>
           <div class="form-row">
             <label for="newModCategory">Category *</label>
-            <select id="newModCategory">
+            <select class="glass-input" id="newModCategory">
               <option value="Media & Audio">Media &amp; Audio</option>
               <option value="Photo & Video">Photo &amp; Video</option>
               <option value="Productivity">Productivity</option>
@@ -452,58 +570,58 @@
         <div class="form-grid-3">
           <div class="form-row">
             <label for="newModVersion">Version *</label>
-            <input type="text" id="newModVersion" required placeholder="e.g. v2.1.0" />
+            <input class="glass-input" type="text" id="newModVersion" required placeholder="e.g. v2.1.0" />
           </div>
           <div class="form-row">
             <label for="newModSize">File Size *</label>
-            <input type="text" id="newModSize" required placeholder="e.g. 32.5 MB" />
+            <input class="glass-input" type="text" id="newModSize" required placeholder="e.g. 32.5 MB" />
           </div>
           <div class="form-row">
             <label for="newModPlatform">Platform</label>
-            <input type="text" id="newModPlatform" value="Android 9+" placeholder="Android 9+" />
+            <input class="glass-input" type="text" id="newModPlatform" value="Android 9+" placeholder="Android 9+" />
           </div>
         </div>
 
         <div class="form-row">
           <label for="newModTagline">Short Description *</label>
-          <input type="text" id="newModTagline" required placeholder="Clean one-line summary of what this mod adds..." />
+          <input class="glass-input" type="text" id="newModTagline" required placeholder="Clean one-line summary of what this mod adds..." />
         </div>
 
         <div class="form-row">
           <label for="newModDownloadUrl">Direct Download URL (GitHub Release / Drive / R2)</label>
-          <input type="url" id="newModDownloadUrl" placeholder="https://github.com/..." />
+          <input class="glass-input" type="url" id="newModDownloadUrl" placeholder="https://github.com/..." />
         </div>
 
         <div class="form-grid-2">
           <div class="form-row">
             <label for="newModTags">Tags (comma separated)</label>
-            <input type="text" id="newModTags" placeholder="AMOLED, No Ads, Fast" />
+            <input class="glass-input" type="text" id="newModTags" placeholder="AMOLED, No Ads, Fast" />
           </div>
           <div class="form-row">
             <label for="newModSha">SHA-256 Checksum (optional)</label>
-            <input type="text" id="newModSha" placeholder="Optional file hash" />
+            <input class="glass-input" type="text" id="newModSha" placeholder="Optional file hash" />
           </div>
         </div>
 
         <div class="form-row">
           <label for="newModFeatures">Key Features (one per line)</label>
-          <textarea id="newModFeatures" rows="3" placeholder="Ad-free interface&#10;AMOLED dark mode&#10;Custom presets"></textarea>
+          <textarea class="glass-input" id="newModFeatures" rows="3" placeholder="Ad-free interface&#10;AMOLED dark mode&#10;Custom presets"></textarea>
         </div>
 
         <div class="manage-actions">
-          <button type="submit" class="btn btn-primary">Add to Live Preview</button>
-          <button type="button" class="btn btn-secondary" id="exportModsBtn">Export mods.js</button>
-          <button type="button" class="btn btn-ghost" id="resetCustomModsBtn">Clear Added</button>
+          <button type="submit" class="magic-btn">Add to Live Preview</button>
+          <button type="button" class="glass-btn" id="exportModsBtn">Export mods.js</button>
+          <button type="button" class="glass-btn" id="resetCustomModsBtn">Clear Added</button>
         </div>
         <p class="manage-status" id="manageStatus"></p>
       </form>
     </div>
   </div>
 
-  <!-- Toast Container -->
+  <!-- Floating Glass Toast Stack -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="mods.js"></script>
-  <script src="app.js"></script>
+  <script src="mods.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
