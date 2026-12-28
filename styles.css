@@ -1684,7 +1684,8 @@ html[data-theme="light"] .hero-3d-img {
   width: 460px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.48;
+  opacity: 0.56;
+  mix-blend-mode: screen;
   transition: transform 0.3s ease-out;
 }
 
@@ -1692,7 +1693,9 @@ html[data-theme="light"] .hero-3d-img {
   width: 100%;
   height: auto;
   display: block;
-  mix-blend-mode: screen;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 70%);
+  filter: contrast(1.22) brightness(0.96);
   animation: orbSpinFloat 20s linear infinite;
 }
 
@@ -1720,7 +1723,6 @@ html[data-theme="light"] .orb-3d-img { mix-blend-mode: multiply; }
   padding: 1.5rem;
   display: grid;
   place-items: center;
-  transform-style: preserve-3d;
   transition: transform 0.18s ease-out;
 }
 
@@ -1743,10 +1745,11 @@ html[data-theme="light"] .orb-3d-img { mix-blend-mode: multiply; }
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 480px;
-  border-radius: 26px;
+  max-width: 490px;
   mix-blend-mode: screen;
-  filter: drop-shadow(0 28px 60px rgba(0, 0, 0, 0.55));
+  mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, black 44%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, black 44%, transparent 94%);
+  filter: contrast(1.22) brightness(0.98) drop-shadow(0 28px 60px rgba(0, 0, 0, 0.45));
   animation: deviceFloat 6.5s ease-in-out infinite alternate;
 }
 
@@ -1843,8 +1846,8 @@ html[data-theme="light"] .sp-icon--cyan { color: #0284c7; }
 html[data-theme="light"] .sp-icon--violet { color: #6d28d9; }
 html[data-theme="light"] .sp-icon--emerald { color: #15803d; }
 
-.showcase-point strong { display: block; font-size: 0.95rem; }
-.showcase-point span { font-size: 0.83rem; color: var(--text-muted); }
+.showcase-point > div > strong { display: block; font-size: 0.95rem; }
+.showcase-point > div > span { font-size: 0.83rem; color: var(--text-muted); }
 
 .showcase-actions {
   display: flex;
@@ -1881,7 +1884,6 @@ html[data-theme="light"] .sp-icon--emerald { color: #15803d; }
 .mod-card,
 .bento-card {
   will-change: transform;
-  transform-style: preserve-3d;
 }
 
 /* Staggered Card Pop-In Animation */
