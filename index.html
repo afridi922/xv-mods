@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Hidden SVG Filter for Subtle Liquid Glass Edge Refraction (Chromium) -->
@@ -64,6 +64,7 @@
     <div class="aurora aurora--rose"></div>
     <div class="aurora aurora--emerald"></div>
     <div class="prism-ribbon"></div>
+    <canvas id="particleCanvas" class="particle-canvas"></canvas>
     <div class="bg-grid"></div>
     <div class="bg-noise"></div>
   </div>
@@ -132,6 +133,10 @@
   <main id="top">
     <!-- Hero Showcase -->
     <section class="hero">
+      <!-- Floating 3D Liquid Glass Hero Sculpture (blends seamlessly on obsidian) -->
+      <div class="hero-3d-wrap" data-parallax="0.03" aria-hidden="true">
+        <img src="assets/hero-3d-glass.jpg" alt="" class="hero-3d-img" loading="eager" />
+      </div>
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="glass-surface glass-pill eyebrow">
@@ -209,6 +214,14 @@
       </div>
     </section>
 
+    <!-- Infinite Kinetic Showcase Marquee -->
+    <section class="marquee-section" aria-label="Featured highlights ticker">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-group" id="marqueeGroup"></div>
+        <div class="marquee-group" id="marqueeGroupClone" aria-hidden="true"></div>
+      </div>
+    </section>
+
     <!-- Top Charts Strip -->
     <section class="trending-section reveal">
       <div class="container">
@@ -218,6 +231,65 @@
         </div>
         <div class="trending-grid" id="trendingGrid">
           <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Showcase Spotlight Section -->
+    <section class="section showcase-section reveal" id="showcase">
+      <div class="orb-3d-decor" data-parallax="-0.025" aria-hidden="true">
+        <img src="assets/orb-prism.jpg" alt="" class="orb-3d-img" loading="lazy" />
+      </div>
+      <div class="container showcase-grid">
+        <div class="showcase-visual tilt-card" data-tilt="10">
+          <div class="showcase-halo" aria-hidden="true"></div>
+          <img src="assets/showcase-device.jpg" alt="3D Liquid Glass smartphone showcase with floating app widgets" class="showcase-device-img" loading="lazy" />
+          <div class="glass-surface glass-pill float-badge float-badge--1">
+            <span class="pulse-dot"></span> SHA-256 Verified
+          </div>
+          <div class="glass-surface glass-pill float-badge float-badge--2">
+            &#9889; 120Hz Smooth
+          </div>
+          <div class="glass-surface glass-pill float-badge float-badge--3">
+            &#10022; Liquid Glass
+          </div>
+        </div>
+
+        <div class="showcase-copy">
+          <span class="glass-surface glass-pill strip-badge">Interactive 3D Showcase</span>
+          <h2 class="showcase-title">Built to Feel Like a <span class="liquid-text">Flagship App Store</span></h2>
+          <p class="showcase-desc">
+            Every build gets its own visual card, animated preview, instant SHA-256 checksum copy, changelog timeline, and direct share link—no cluttered lists, no static walls of text.
+          </p>
+
+          <div class="showcase-points">
+            <div class="glass-surface showcase-point">
+              <div class="sp-icon sp-icon--cyan">&#10022;</div>
+              <div>
+                <strong>Kinetic 3D Glass UI</strong>
+                <span>Mouse-tracking tilt, specular edge refraction &amp; floating 3D renders.</span>
+              </div>
+            </div>
+            <div class="glass-surface showcase-point">
+              <div class="sp-icon sp-icon--violet">&#9889;</div>
+              <div>
+                <strong>Instant Command Search</strong>
+                <span>Press <code>Ctrl + K</code> to jump straight to any mod in milliseconds.</span>
+              </div>
+            </div>
+            <div class="glass-surface showcase-point">
+              <div class="sp-icon sp-icon--emerald">&#10003;</div>
+              <div>
+                <strong>1-Click Owner Builder</strong>
+                <span>Add new apps live via <strong>+ Add Mod</strong> and export <code>mods.js</code> instantly.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-actions">
+            <a href="#catalog" class="magic-btn">Explore Mod Catalog &rarr;</a>
+            <button type="button" class="glass-btn" id="showcaseAddBtn">+ Add Your Mod</button>
+          </div>
         </div>
       </div>
     </section>
@@ -622,7 +694,7 @@
   <!-- Floating Glass Toast Stack -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="mods.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="mods.js?v=6"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
