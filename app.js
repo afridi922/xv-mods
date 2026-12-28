@@ -343,10 +343,10 @@
 
     els.emptyState.classList.add('hidden');
     els.modsContainer.innerHTML = list
-      .map((mod) => {
+      .map((mod, idx) => {
         const isSaved = state.savedIds.includes(mod.id);
         return `
-          <article class="glass-surface mod-card" data-detail-id="${escapeHtml(mod.id)}">
+          <article class="glass-surface mod-card pop-in" style="animation-delay:${Math.min(idx, 11) * 40}ms" data-detail-id="${escapeHtml(mod.id)}">
             <div class="mod-card-head">
               <div class="app-icon" style="background:${mod.gradient}">${mod.iconSvg}</div>
               <div class="mod-title-wrap">
@@ -973,7 +973,128 @@
   updateRequestsNote();
   bindEvents();
   initScrollEffects();
+  initMarquee();
+  initParticles();
+  init3DTiltAndParallax();
+  animateCounters();
   checkDeepLink();
   startSpotlightTimer();
   requestAnimationFrame(() => moveNavLens(document.querySelector('.nav-link.active')));
+
+  // Showcase Add button
+  document.getElementById('showcaseAddBtn')?.addEventListener('click', openManageModal);
+
+  // Infinite showcase marquee
+  function initMarquee() {
+    const items = [
+      'Liquid Glass UI v5',
+      'SHA-256 Verified Builds',
+      'AMOLED Dark Themes',
+      '120Hz Gaming Presets',
+      'Direct Fast Mirrors',
+      'No-Code + Add Mod',
+      'PixelTune Studio',
+      'NovaGrid Launcher',
+      'LensCraft Camera',
+      'Zero-Bloat Performance'
+    ];
+    const html = items.map((t) => `<span class="marquee-item"><span class="marquee-dot"></span>${escapeHtml(t)}</span>`).join('');
+    const g1 = document.getElementById('marqueeGroup');
+    const g2 = document.getElementById('marqueeGroupClone');
+    if (g1 && g2) { g1.innerHTML = html; g2.innerHTML = html; }
+  }
+
+  // Ambient 60fps floating bokeh particles
+  function initParticles() {
+    const canvas = document.getElementById('particleCanvas');
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx = canvas.getContext('2d');
+    let w = 0, h = 0;
+    const resize = () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const colors = ['rgba(34,211,238,', 'rgba(10,132,255,', 'rgba(167,139,250,', 'rgba(255,255,255,'];
+    const dots = Array.from({ length: 34 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 2.2 + 0.8,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -Math.random() * 0.35 - 0.08,
+      a: Math.random() * 0.45 + 0.15,
+      c: colors[Math.floor(Math.random() * colors.length)]
+    }));
+
+    const tick = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
+        if (d.x < -10) d.x = w + 10;
+        if (d.x > w + 10) d.x = -10;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `${d.c}${d.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Interactive 3D perspective tilt + parallax on 3D renders
+  function init3DTiltAndParallax() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+    window.addEventListener('pointermove', (e) => {
+      const cx = (e.clientX / window.innerWidth) - 0.5;
+      const cy = (e.clientY / window.innerHeight) - 0.5;
+      parallaxEls.forEach((el) => {
+        const factor = Number(el.getAttribute('data-parallax')) || 0.02;
+        el.style.transform = `translate3d(${cx * factor * 900}px, ${cy * factor * 650}px, 0)`;
+      });
+    }, { passive: true });
+
+    const bindTilt = (selector, maxDeg) => {
+      document.addEventListener('pointermove', (e) => {
+        const card = e.target.closest(selector);
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-py * maxDeg).toFixed(2)}deg) rotateY(${(px * maxDeg).toFixed(2)}deg) translateY(-3px)`;
+      });
+      document.addEventListener('pointerout', (e) => {
+        const card = e.target.closest(selector);
+        if (!card || card.contains(e.relatedTarget)) return;
+        card.style.transform = '';
+      });
+    };
+
+    bindTilt('.spotlight-card', 7);
+    bindTilt('.showcase-visual', 10);
+    bindTilt('.bento-card', 8);
+    bindTilt('.mod-card', 6);
+  }
+
+  // Smooth hero stat counter roll-up
+  function animateCounters() {
+    const mods = getAllMods();
+    const totalMods = mods.length;
+    const totalDl = mods.reduce((sum, m) => sum + (Number(m.downloads) || 0), 0);
+    const start = performance.now();
+    const dur = 950;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      if (els.statTotalMods) els.statTotalMods.textContent = String(Math.max(1, Math.round(totalMods * ease)));
+      if (els.statTotalDownloads) els.statTotalDownloads.textContent = formatDownloads(Math.round(totalDl * ease)) + (t >= 1 ? '+' : '');
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
 })();
