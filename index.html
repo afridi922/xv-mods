@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <!-- Hidden SVG Filter for Subtle Liquid Glass Edge Refraction (Chromium) -->
@@ -107,11 +107,6 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <span class="search-trigger-text">Search</span>
           <kbd>&#8984;K</kbd>
-        </button>
-
-        <button type="button" class="glass-btn glass-btn--primary add-mod-btn" id="openManageBtn" title="Add or export mods">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>Add Mod</span>
         </button>
 
         <button type="button" class="glass-surface glass-orb" id="savedDrawerBtn" aria-label="Saved mods" title="Saved Mods">
@@ -280,15 +275,15 @@
             <div class="glass-surface showcase-point">
               <div class="sp-icon sp-icon--emerald">&#10003;</div>
               <div>
-                <strong>1-Click Owner Builder</strong>
-                <span>Add new apps live via <strong>+ Add Mod</strong> and export <code>mods.js</code> instantly.</span>
+                <strong>SHA-256 Verified Builds</strong>
+                <span>Every release includes one-click checksum copy for safe verification.</span>
               </div>
             </div>
           </div>
 
           <div class="showcase-actions">
             <a href="#catalog" class="magic-btn">Explore Mod Catalog &rarr;</a>
-            <button type="button" class="glass-btn" id="showcaseAddBtn">+ Add Your Mod</button>
+            <a href="#request" class="glass-btn">Request a Mod</a>
           </div>
         </div>
       </div>
@@ -429,9 +424,9 @@
               Drop the app name, target version, and features you want. Requests save locally in this demo—wire Formspree, Supabase, or a Worker API when you're ready for live submissions.
             </p>
             <div class="request-perks">
-              <div><span class="check-dot">&#10003;</span> No-code <strong>+ Add Mod</strong> builder &amp; <code>mods.js</code> export</div>
+              <div><span class="check-dot">&#10003;</span> Fast review &amp; changelog tracking</div>
               <div><span class="check-dot">&#10003;</span> Built-in SHA-256 hash display &amp; copy</div>
-              <div><span class="check-dot">&#10003;</span> Shareable deep links (<code>?mod=id</code>) for every app</div>
+              <div><span class="check-dot">&#10003;</span> Shareable direct links (<code>?mod=id</code>) for every app</div>
             </div>
           </div>
 
@@ -480,8 +475,8 @@
 
         <div class="faq-list" id="faqList">
           <details class="glass-surface faq-item" open>
-            <summary>How do I add real apps and download links?</summary>
-            <p>Click <strong>+ Add Mod</strong> in the floating header (or edit <code>mods.js</code> directly), enter the app details + hosted download URL, and click <strong>Export mods.js</strong> to replace the file in your repo.</p>
+            <summary>How do I verify downloaded files safely?</summary>
+            <p>Open any app card and switch to the <strong>Technical</strong> tab to view and copy its SHA-256 checksum so you can confirm file integrity before installing.</p>
           </details>
           <details class="glass-surface faq-item">
             <summary>How does Quick Search work?</summary>
@@ -492,8 +487,8 @@
             <p>Yes! Open any mod card and click <strong>Share</strong> to copy its direct link (e.g. <code>?mod=pixeltune-studio</code>). Visitors land straight on that app's Liquid Glass detail sheet.</p>
           </details>
           <details class="glass-surface faq-item">
-            <summary>Are the starter mod cards live downloads?</summary>
-            <p>No—the starter catalog contains fictional placeholder entries. Replace each entry's <code>downloadUrl</code> with your own hosted, authorized build link before sharing publicly.</p>
+            <summary>How can I request a new app mod or update?</summary>
+            <p>Scroll to the <strong>Community Requests</strong> section, enter the app name and desired features, and submit your request.</p>
           </details>
         </div>
       </div>
@@ -557,10 +552,6 @@
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
         <span>Saved</span>
       </button>
-      <button type="button" class="mb-item" id="mbAddBtn">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        <span>Add</span>
-      </button>
     </nav>
     <button type="button" class="glass-surface glass-orb mobile-search-orb" id="mbSearchBtn" aria-label="Search mods">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -611,135 +602,10 @@
     </aside>
   </div>
 
-  <!-- Add / Manage Mods Modal -->
-  <div class="modal-backdrop hidden" id="manageModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
-    <div class="glass-surface glass-panel modal manage-modal">
-      <button type="button" class="glass-surface glass-orb modal-close" id="closeManageModal" aria-label="Close manage modal">&times;</button>
-      <div class="manage-head">
-        <span class="glass-surface glass-pill strip-badge">Owner APK Studio</span>
-        <h2 id="manageModalTitle">Add App / APK &amp; Export</h2>
-        <p>Drop your own <code>.apk</code> to auto-detect <strong>exact size &amp; real SHA-256 hash</strong>, attach a hosted download URL (GitHub Releases / Cloudflare R2), and click <strong>Export mods.js</strong>.</p>
-      </div>
-
-      <div class="modal-tabs manage-tabs" role="tablist">
-        <button type="button" class="modal-tab active" data-manage-tab="builder">APK &amp; Mod Builder</button>
-        <button type="button" class="modal-tab" data-manage-tab="hosting">Free APK Hosting Guide</button>
-      </div>
-
-      <div class="manage-tab-panel active" data-manage-panel="builder">
-        <!-- Drag & Drop APK Analyzer -->
-        <div class="apk-dropzone" id="apkDropzone" tabindex="0" role="button" aria-label="Select or drop an APK file">
-          <input type="file" id="apkFileInput" accept=".apk,.xapk,.apks,.zip" hidden />
-          <div class="apk-drop-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          </div>
-          <div class="apk-drop-text">
-            <strong id="apkDropTitle">Drop your .apk file here (or click to browse)</strong>
-            <span id="apkDropSub">Auto-fills filename, size &amp; real SHA-256 checksum locally in your browser.</span>
-          </div>
-        </div>
-
-        <form class="manage-form" id="addModForm">
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label for="newModName">App Name *</label>
-            <input class="glass-input" type="text" id="newModName" required placeholder="e.g. XV Player Pro" />
-          </div>
-          <div class="form-row">
-            <label for="newModCategory">Category *</label>
-            <select class="glass-input" id="newModCategory">
-              <option value="Media & Audio">Media &amp; Audio</option>
-              <option value="Photo & Video">Photo &amp; Video</option>
-              <option value="Productivity">Productivity</option>
-              <option value="Customization">Customization</option>
-              <option value="Utilities">Utilities</option>
-              <option value="Games">Games</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-grid-3">
-          <div class="form-row">
-            <label for="newModVersion">Version *</label>
-            <input class="glass-input" type="text" id="newModVersion" required placeholder="e.g. v2.1.0" />
-          </div>
-          <div class="form-row">
-            <label for="newModSize">File Size *</label>
-            <input class="glass-input" type="text" id="newModSize" required placeholder="e.g. 32.5 MB" />
-          </div>
-          <div class="form-row">
-            <label for="newModPlatform">Platform</label>
-            <input class="glass-input" type="text" id="newModPlatform" value="Android 9+" placeholder="Android 9+" />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <label for="newModTagline">Short Description *</label>
-          <input class="glass-input" type="text" id="newModTagline" required placeholder="Clean one-line summary of what this mod adds..." />
-        </div>
-
-        <div class="form-row">
-          <label for="newModDownloadUrl">Direct Download URL (GitHub Release / Drive / R2)</label>
-          <input class="glass-input" type="url" id="newModDownloadUrl" placeholder="https://github.com/..." />
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-row">
-            <label for="newModTags">Tags (comma separated)</label>
-            <input class="glass-input" type="text" id="newModTags" placeholder="AMOLED, No Ads, Fast" />
-          </div>
-          <div class="form-row">
-            <label for="newModSha">SHA-256 Checksum (optional)</label>
-            <input class="glass-input" type="text" id="newModSha" placeholder="Optional file hash" />
-          </div>
-        </div>
-
-        <div class="form-row">
-          <label for="newModFeatures">Key Features (one per line)</label>
-          <textarea class="glass-input" id="newModFeatures" rows="3" placeholder="Ad-free interface&#10;AMOLED dark mode&#10;Custom presets"></textarea>
-        </div>
-
-        <div class="manage-actions">
-          <button type="submit" class="magic-btn">Add to Live Preview</button>
-          <button type="button" class="glass-btn" id="exportModsBtn">Export mods.js</button>
-          <button type="button" class="glass-btn" id="resetCustomModsBtn">Clear Added</button>
-        </div>
-        <p class="manage-status" id="manageStatus"></p>
-      </form>
-      </div>
-
-      <!-- Free APK Hosting Guide Tab -->
-      <div class="manage-tab-panel" data-manage-panel="hosting">
-        <div class="host-guide-grid">
-          <div class="glass-surface host-card">
-            <div class="host-card-head">
-              <span class="pill pill-verified">Best Free Option</span>
-              <span class="mono" style="font-size:0.75rem;color:var(--text-dim);">Up to 2 GB / APK</span>
-            </div>
-            <h3>GitHub Releases</h3>
-            <p>Upload your authorized <code>.apk</code> to any public repo Release (like your existing <strong>xvplayer-releases</strong> repo). Copy the direct asset URL and paste it into <strong>Direct Download URL</strong>.</p>
-          </div>
-
-          <div class="glass-surface host-card">
-            <div class="host-card-head">
-              <span class="pill pill-accent">Fastest CDN</span>
-              <span class="mono" style="font-size:0.75rem;color:var(--text-dim);">10 GB Free</span>
-            </div>
-            <h3>Cloudflare R2 Storage</h3>
-            <p>Free 10 GB object storage with global edge speed and zero egress fees. Upload <code>.apk</code> files, enable public access, and paste the direct <code>.r2.dev</code> URL here.</p>
-          </div>
-        </div>
-        <div class="demo-notice" style="margin-top:1rem;">
-          <strong>Note:</strong> Static frontend sites never store large APK binaries directly inside HTML/JS. Drop your file in the <strong>APK &amp; Mod Builder</strong> tab first to auto-compute the exact <strong>SHA-256 hash &amp; size</strong>, then paste the hosted URL — downloads stay seamless right inside XV Mods!
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Floating Glass Toast Stack -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="mods.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="mods.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
