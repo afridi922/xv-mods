@@ -55,6 +55,9 @@
     savedIds: loadJSON(STORAGE_KEYS.saved, []),
     requests: loadJSON(STORAGE_KEYS.requests, []),
     customMods: loadJSON(STORAGE_KEYS.customMods, []),
+    sessionApkBlobs: {},
+    pendingApkName: '',
+    pendingApkFile: null,
     spotlightIndex: 0,
     cmdIndex: 0,
     cmdMatches: [],
@@ -576,9 +579,12 @@
     if (state.dlTimer) clearInterval(state.dlTimer);
 
     const hasRealPrimary = isRealUrl(mod.downloadUrl);
+    const localBlobUrl = state.sessionApkBlobs[mod.id] || null;
+    const activeDownloadUrl = localBlobUrl || (hasRealPrimary ? mod.downloadUrl : null);
+    const dlAttrName = mod.apkFileName || `${slugify(mod.name)}-${mod.version}.apk`;
     const mirrors = (mod.mirrors && mod.mirrors.length)
       ? mod.mirrors
-      : [{ name: 'Direct Download', speed: hasRealPrimary ? 'Live Link' : 'Placeholder', url: mod.downloadUrl || '#demo-download' }];
+      : [{ name: 'Direct Download', speed: activeDownloadUrl ? (localBlobUrl ? 'Local APK' : 'Live Link') : 'Placeholder', url: activeDownloadUrl || '#demo-download' }];
 
     els.downloadModalContent.innerHTML = `
       <div class="detail-header" style="margin-bottom:0.85rem;">
@@ -588,6 +594,7 @@
           <div class="detail-badges">
             <span class="pill pill-mod">${escapeHtml(mod.version)}</span>
             <span class="pill pill-neutral">${escapeHtml(mod.size)}</span>
+            ${localBlobUrl ? '<span class="pill pill-verified">Session APK Ready</span>' : ''}
           </div>
         </div>
       </div>
@@ -596,7 +603,7 @@
       <div class="mirror-list">
         ${mirrors
           .map((mirror) => isRealUrl(mirror.url)
-            ? `<a class="mirror-btn" href="${escapeHtml(mirror.url)}" target="_blank" rel="noopener noreferrer">
+            ? `<a class="mirror-btn" href="${escapeHtml(mirror.url)}" target="_blank" rel="noopener noreferrer" download="${escapeHtml(dlAttrName)}">
                 <span>${escapeHtml(mirror.name)}</span>
                 <span class="pill pill-verified">${escapeHtml(mirror.speed || 'Download')}</span>
               </a>`
@@ -606,9 +613,9 @@
               </button>`)
           .join('')}
       </div>
-      ${hasRealPrimary
-        ? `<div style="margin-top:0.9rem;"><a class="magic-btn btn-block" href="${escapeHtml(mod.downloadUrl)}" target="_blank" rel="noopener noreferrer">Open Direct Download</a></div>`
-        : `<div class="demo-notice">Demo placeholder: Add your live build URL using <strong>+ Add Mod</strong> or by editing <code>mods.js</code>.</div>`}
+      ${activeDownloadUrl
+        ? `<div style="margin-top:0.9rem;"><a class="magic-btn btn-block" href="${escapeHtml(activeDownloadUrl)}" ${localBlobUrl ? `download="${escapeHtml(dlAttrName)}"` : `target="_blank" rel="noopener noreferrer" download="${escapeHtml(dlAttrName)}"`}>Download ${escapeHtml(dlAttrName)}</a></div>`
+        : `<div class="demo-notice">Demo placeholder: Drop your <code>.apk</code> in <strong>+ Add Mod</strong> to auto-fill SHA-256 &amp; size, and attach your GitHub Releases / R2 URL.</div>`}
     `;
 
     els.downloadModalBackdrop.classList.remove('hidden');
@@ -625,8 +632,8 @@
         if (progress < 45) status.textContent = `Checking package metadata... ${progress}%`;
         else if (progress < 100) status.textContent = `Verifying mirror link... ${progress}%`;
         else {
-          status.textContent = hasRealPrimary
-            ? 'Ready! Click a mirror or Open Direct Download below.'
+          status.textContent = activeDownloadUrl
+            ? 'Ready! Click Download below to grab the APK.'
             : 'Ready! Replace this placeholder URL in mods.js to go live.';
           clearInterval(state.dlTimer);
           state.dlTimer = null;
@@ -820,20 +827,35 @@
       const downloadUrl = isRealUrl(rawUrl) ? rawUrl : '#demo-download';
       const today = new Date().toISOString().slice(0, 10);
 
+      const newId = slugify(name) + '-' + String(Date.now()).slice(-4);
+      if (state.pendingApkFile) {
+        state.sessionApkBlobs[newId] = URL.createObjectURL(state.pendingApkFile);
+      }
+
       state.customMods.unshift({
-        id: slugify(name) + '-' + String(Date.now()).slice(-4),
+        id: newId,
         name, tagline, category, version, size, platform,
+        apkFileName: state.pendingApkName || `${slugify(name)}-${version}.apk`,
         packageId: `com.xvmods.${slugify(name).replace(/-/g, '')}`,
         updated: today, downloads: 1, rating: 5.0, featured: true,
         verified: Boolean(sha256 && sha256 !== 'Add checksum before publishing'),
         isCustom: true,
         gradient: preset.gradient, iconSvg: preset.svg,
-        tags: tagsRaw ? tagsRaw.split(',').map((t) => t.trim()).filter(Boolean) : [category.split(' ')[0], 'Mod'],
+        tags: tagsRaw ? tagsRaw.split(',').map((t) => t.trim()).filter(Boolean) : [category.split(' ')[0], 'APK'],
         features: featuresRaw ? featuresRaw.split('\n').map((f) => f.trim()).filter(Boolean) : [tagline],
         changelog: [{ version, date: today, note: 'Initial release added to XV Mods.' }],
         sha256, downloadUrl,
-        mirrors: [{ name: 'Direct Download', speed: isRealUrl(downloadUrl) ? 'Live Link' : 'Placeholder', url: downloadUrl }]
+        mirrors: [{ name: 'Direct Download', speed: isRealUrl(downloadUrl) ? 'Live APK' : (state.pendingApkFile ? 'Local Test APK' : 'Placeholder'), url: downloadUrl }]
       });
+
+      state.pendingApkFile = null;
+      state.pendingApkName = '';
+      const dz = document.getElementById('apkDropzone');
+      if (dz) dz.classList.remove('ready');
+      const dt = document.getElementById('apkDropTitle');
+      const ds = document.getElementById('apkDropSub');
+      if (dt) dt.textContent = 'Drop your .apk file here (or click to browse)';
+      if (ds) ds.textContent = 'Auto-fills filename, size & real SHA-256 checksum locally in your browser.';
 
       saveJSON(STORAGE_KEYS.customMods, state.customMods);
       state.spotlightIndex = 0;
@@ -897,8 +919,8 @@
       const tabBtn = e.target.closest('[data-tab]');
       if (tabBtn) {
         const key = tabBtn.getAttribute('data-tab');
-        document.querySelectorAll('.modal-tab').forEach((b) => b.classList.toggle('active', b === tabBtn));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.getAttribute('data-tab-panel') === key));
+        document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('active', b === tabBtn));
+        document.querySelectorAll('[data-tab-panel]').forEach((p) => p.classList.toggle('active', p.getAttribute('data-tab-panel') === key));
         return;
       }
       const cmdItem = e.target.closest('[data-cmd-id]');
@@ -983,6 +1005,79 @@
 
   // Showcase Add button
   document.getElementById('showcaseAddBtn')?.addEventListener('click', openManageModal);
+
+  // Manage Modal tabs + Real APK Drag-and-Drop SHA-256 Analyzer
+  document.addEventListener('click', (e) => {
+    const mTab = e.target.closest('[data-manage-tab]');
+    if (!mTab) return;
+    const key = mTab.getAttribute('data-manage-tab');
+    document.querySelectorAll('[data-manage-tab]').forEach((b) => b.classList.toggle('active', b === mTab));
+    document.querySelectorAll('[data-manage-panel]').forEach((p) => p.classList.toggle('active', p.getAttribute('data-manage-panel') === key));
+  });
+
+  const apkDropzone = document.getElementById('apkDropzone');
+  const apkFileInput = document.getElementById('apkFileInput');
+  const formatBytes = (bytes) => {
+    if (bytes >= 1024 * 1024 * 1024) return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+    if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+  };
+
+  async function handleApkFile(file) {
+    if (!file) return;
+    const titleEl = document.getElementById('apkDropTitle');
+    const subEl = document.getElementById('apkDropSub');
+    state.pendingApkFile = file;
+    state.pendingApkName = file.name;
+
+    const cleanName = file.name.replace(/\.(apk|xapk|apks|zip)$/i, '');
+    const verMatch = cleanName.match(/v?\d+\.\d+(?:\.\d+)?/i);
+    const nameInput = document.getElementById('newModName');
+    const verInput = document.getElementById('newModVersion');
+    const sizeInput = document.getElementById('newModSize');
+    const shaInput = document.getElementById('newModSha');
+
+    if (sizeInput) sizeInput.value = formatBytes(file.size);
+    if (nameInput && !nameInput.value.trim()) {
+      nameInput.value = cleanName.replace(/[-_.]?v?\d+\.\d+(?:\.\d+)?/gi, '').replace(/[-_]+/g, ' ').trim() || cleanName;
+    }
+    if (verInput && !verInput.value.trim()) {
+      verInput.value = verMatch ? (verMatch[0].startsWith('v') ? verMatch[0] : 'v' + verMatch[0]) : 'v1.0.0';
+    }
+
+    if (titleEl) titleEl.textContent = `Analyzing ${file.name} (${formatBytes(file.size)})...`;
+    if (subEl) subEl.textContent = 'Computing real SHA-256 checksum locally...';
+
+    try {
+      if (window.crypto?.subtle && file.size <= 350 * 1024 * 1024) {
+        const buf = await file.arrayBuffer();
+        const digest = await crypto.subtle.digest('SHA-256', buf);
+        const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        if (shaInput) shaInput.value = hex;
+        if (subEl) subEl.textContent = `SHA-256 ready! Paste a GitHub Releases / R2 URL below for public downloads.`;
+      } else {
+        if (subEl) subEl.textContent = 'Size filled! Large file skipped local hash — paste SHA-256 manually if needed.';
+      }
+      apkDropzone?.classList.add('ready');
+      if (titleEl) titleEl.textContent = `Ready: ${file.name} (${formatBytes(file.size)})`;
+      showToast('APK analyzed — size & SHA-256 auto-filled!', 'success');
+    } catch {
+      if (subEl) subEl.textContent = 'Could not hash locally; file size & name filled.';
+    }
+  }
+
+  if (apkDropzone && apkFileInput) {
+    apkDropzone.addEventListener('click', () => apkFileInput.click());
+    apkDropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apkFileInput.click(); } });
+    apkFileInput.addEventListener('change', () => handleApkFile(apkFileInput.files?.[0]));
+    apkDropzone.addEventListener('dragover', (e) => { e.preventDefault(); apkDropzone.classList.add('dragover'); });
+    apkDropzone.addEventListener('dragleave', () => apkDropzone.classList.remove('dragover'));
+    apkDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      apkDropzone.classList.remove('dragover');
+      handleApkFile(e.dataTransfer?.files?.[0]);
+    });
+  }
 
   // Infinite showcase marquee
   function initMarquee() {
