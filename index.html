@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <!-- Hidden SVG Filter for Subtle Liquid Glass Edge Refraction (Chromium) -->
@@ -616,12 +616,30 @@
     <div class="glass-surface glass-panel modal manage-modal">
       <button type="button" class="glass-surface glass-orb modal-close" id="closeManageModal" aria-label="Close manage modal">&times;</button>
       <div class="manage-head">
-        <span class="glass-surface glass-pill strip-badge">Owner Builder</span>
-        <h2 id="manageModalTitle">Add &amp; Export Mods</h2>
-        <p>Add a new app mod to preview it live in Liquid Glass. Click <strong>Export mods.js</strong> to download the updated catalog file and publish it to GitHub or Cloudflare.</p>
+        <span class="glass-surface glass-pill strip-badge">Owner APK Studio</span>
+        <h2 id="manageModalTitle">Add App / APK &amp; Export</h2>
+        <p>Drop your own <code>.apk</code> to auto-detect <strong>exact size &amp; real SHA-256 hash</strong>, attach a hosted download URL (GitHub Releases / Cloudflare R2), and click <strong>Export mods.js</strong>.</p>
       </div>
 
-      <form class="manage-form" id="addModForm">
+      <div class="modal-tabs manage-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-manage-tab="builder">APK &amp; Mod Builder</button>
+        <button type="button" class="modal-tab" data-manage-tab="hosting">Free APK Hosting Guide</button>
+      </div>
+
+      <div class="manage-tab-panel active" data-manage-panel="builder">
+        <!-- Drag & Drop APK Analyzer -->
+        <div class="apk-dropzone" id="apkDropzone" tabindex="0" role="button" aria-label="Select or drop an APK file">
+          <input type="file" id="apkFileInput" accept=".apk,.xapk,.apks,.zip" hidden />
+          <div class="apk-drop-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div class="apk-drop-text">
+            <strong id="apkDropTitle">Drop your .apk file here (or click to browse)</strong>
+            <span id="apkDropSub">Auto-fills filename, size &amp; real SHA-256 checksum locally in your browser.</span>
+          </div>
+        </div>
+
+        <form class="manage-form" id="addModForm">
         <div class="form-grid-2">
           <div class="form-row">
             <label for="newModName">App Name *</label>
@@ -688,13 +706,40 @@
         </div>
         <p class="manage-status" id="manageStatus"></p>
       </form>
+      </div>
+
+      <!-- Free APK Hosting Guide Tab -->
+      <div class="manage-tab-panel" data-manage-panel="hosting">
+        <div class="host-guide-grid">
+          <div class="glass-surface host-card">
+            <div class="host-card-head">
+              <span class="pill pill-verified">Best Free Option</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--text-dim);">Up to 2 GB / APK</span>
+            </div>
+            <h3>GitHub Releases</h3>
+            <p>Upload your authorized <code>.apk</code> to any public repo Release (like your existing <strong>xvplayer-releases</strong> repo). Copy the direct asset URL and paste it into <strong>Direct Download URL</strong>.</p>
+          </div>
+
+          <div class="glass-surface host-card">
+            <div class="host-card-head">
+              <span class="pill pill-accent">Fastest CDN</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--text-dim);">10 GB Free</span>
+            </div>
+            <h3>Cloudflare R2 Storage</h3>
+            <p>Free 10 GB object storage with global edge speed and zero egress fees. Upload <code>.apk</code> files, enable public access, and paste the direct <code>.r2.dev</code> URL here.</p>
+          </div>
+        </div>
+        <div class="demo-notice" style="margin-top:1rem;">
+          <strong>Note:</strong> Static frontend sites never store large APK binaries directly inside HTML/JS. Drop your file in the <strong>APK &amp; Mod Builder</strong> tab first to auto-compute the exact <strong>SHA-256 hash &amp; size</strong>, then paste the hosted URL — downloads stay seamless right inside XV Mods!
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Floating Glass Toast Stack -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="mods.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <script src="mods.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
