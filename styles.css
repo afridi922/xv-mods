@@ -1918,3 +1918,100 @@ html[data-theme="light"] .sp-icon--emerald { color: #15803d; }
   }
   .particle-canvas { display: none; }
 }
+
+/* ============================================================
+   APK Dropzone, Hosting Guide & Extra Liquid Sheen
+   ============================================================ */
+.manage-tabs { margin-bottom: 1.05rem; }
+.manage-tab-panel { display: none; }
+.manage-tab-panel.active { display: block; }
+
+.apk-dropzone {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+  border-radius: 18px;
+  border: 1.5px dashed rgba(34, 211, 238, 0.45);
+  background: rgba(10, 132, 255, 0.08);
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease, transform 160ms ease;
+}
+
+.apk-dropzone:hover,
+.apk-dropzone.dragover {
+  border-color: var(--cyan);
+  background: rgba(34, 211, 238, 0.14);
+  transform: translateY(-1px);
+}
+
+.apk-dropzone.ready {
+  border-style: solid;
+  border-color: rgba(48, 209, 88, 0.55);
+  background: rgba(48, 209, 88, 0.12);
+}
+
+.apk-drop-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--cyan);
+}
+
+.apk-dropzone.ready .apk-drop-icon { color: var(--emerald); }
+
+.apk-drop-text { min-width: 0; }
+.apk-drop-text strong { display: block; font-size: 0.92rem; }
+.apk-drop-text span { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.12rem; }
+
+.host-guide-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.host-card {
+  border-radius: 20px;
+  padding: 1.15rem;
+}
+
+.host-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.host-card h3 { margin: 0 0 0.35rem; font-size: 1.02rem; }
+.host-card p { margin: 0; font-size: 0.82rem; color: var(--text-muted); }
+
+/* Extra living Liquid Glass sheen on hero search & spotlight */
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(108deg, transparent 0%, rgba(255, 255, 255, 0.09) 48%, rgba(34, 211, 238, 0.12) 52%, transparent 100%);
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+  animation: glassSheen 7.5s ease-in-out infinite;
+}
+
+@keyframes glassSheen {
+  0%, 60% { left: -120%; }
+  100% { left: 165%; }
+}
+
+@media (max-width: 640px) {
+  .host-guide-grid { grid-template-columns: 1fr; }
+}
