@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://afridi922.github.io/xv-mods/sitemap.xml
+Sitemap: https://xvmods.pages.dev/sitemap.xml
