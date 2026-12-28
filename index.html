@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XV Mods — App Mods Showcase &amp; Download Hub</title>
+  <meta name="description" content="XV Mods is a fast, modern showcase and download hub for curated app mods, custom themes, changelogs, and enhanced community builds." />
+  <meta name="keywords" content="XV Mods, app mods, mod showcase, download hub, custom themes, app builds, changelogs" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#080b11" />
+  <!-- Canonical & SEO URL (live GitHub Pages URL; update if you attach a custom domain later) -->
+  <link rel="canonical" href="https://afridi922.github.io/xv-mods/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='36' y2='36' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2300E5FF'/%3E%3Cstop offset='1' stop-color='%237C5CFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Cpath d='M9 11L14.5 25M14.5 11L9 25M18 11L22.5 25L27 11' stroke='%2308101A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="XV Mods" />
+  <meta property="og:title" content="XV Mods — App Mods Showcase &amp; Download Hub" />
+  <meta property="og:description" content="Discover curated app mods, changelogs, SHA-256 checksums, and fast direct download mirrors on XV Mods." />
+  <meta property="og:url" content="https://afridi922.github.io/xv-mods/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="XV Mods — App Mods Showcase &amp; Download Hub" />
+  <meta name="twitter:description" content="Discover curated app mods, changelogs, SHA-256 checksums, and fast direct download mirrors on XV Mods." />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "XV Mods",
+      "alternateName": "XVMods",
+      "url": "https://afridi922.github.io/xv-mods/",
+      "description": "Showcase and download hub for curated app mods, custom themes, and changelogs."
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background -->
+  <div class="bg-orb bg-orb--1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb--2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="XV Mods Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="xvGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00E5FF" />
+                <stop offset="1" stop-color="#7C5CFF" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#xvGrad)" />
+            <path d="M9 11L14.5 25M14.5 11L9 25M18 11L22.5 25L27 11" stroke="#08101A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">XV <span>Mods</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#catalog" class="nav-link">Catalog</a>
+        <a href="#updates" class="nav-link">Updates</a>
+        <a href="#request" class="nav-link">Request</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="search-trigger" id="headerSearchBtn" aria-label="Search mods">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-trigger-text">Search mods...</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="btn btn-secondary btn-sm add-mod-btn" id="openManageBtn" title="Add or export mods">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Add Mod</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="savedDrawerBtn" aria-label="Saved mods" title="Saved Mods">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+          <span class="badge-dot hidden" id="savedCountBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#catalog" class="mobile-nav-link">Catalog</a>
+      <a href="#updates" class="mobile-nav-link">Updates</a>
+      <a href="#request" class="mobile-nav-link">Request a Mod</a>
+      <a href="#faq" class="mobile-nav-link">FAQ</a>
+      <button type="button" class="mobile-nav-link mobile-manage-btn" id="mobileManageBtn">+ Add / Export Mods</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            <span>Curated Builds · Updated Daily</span>
+          </div>
+          <h1 class="hero-title">
+            Discover &amp; Download <span class="gradient-text">Enhanced App Mods</span>
+          </h1>
+          <p class="hero-subtitle">
+            XV Mods showcases clean, tested mod versions with changelogs, feature breakdowns, and fast direct download mirrors—all in one place.
+          </p>
+
+          <!-- Live Search Box -->
+          <div class="hero-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input
+              type="search"
+              id="mainSearchInput"
+              placeholder="Search apps, features, or categories (e.g. PixelTune, AMOLED, Audio)..."
+              autocomplete="off"
+              aria-label="Search app mods"
+            />
+            <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+            <button type="button" class="btn btn-primary btn-sm" id="heroSearchGo">Browse</button>
+          </div>
+
+          <div class="quick-tags" aria-label="Quick filter tags">
+            <span class="quick-tags-label">Popular:</span>
+            <button type="button" class="quick-tag" data-quick-tag="AMOLED">AMOLED</button>
+            <button type="button" class="quick-tag" data-quick-tag="No Ads">No Ads</button>
+            <button type="button" class="quick-tag" data-quick-tag="Audio">Audio</button>
+            <button type="button" class="quick-tag" data-quick-tag="Photo">Photo</button>
+            <button type="button" class="quick-tag" data-quick-tag="Tools">Tools</button>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <strong id="statTotalMods">12</strong>
+              <span>App Mods</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong id="statTotalDownloads">0</strong>
+              <span>Downloads</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong>SHA-256</strong>
+              <span>Checksum Ready</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong>v2026</strong>
+              <span>Fast Mirrors</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Spotlight Card -->
+        <aside class="spotlight-card" id="spotlightCard" aria-label="Featured Mod Spotlight">
+          <!-- Populated dynamically by app.js -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- Trending Top 3 Strip -->
+    <section class="trending-section">
+      <div class="container">
+        <div class="trending-header">
+          <span class="pill pill-accent">Top Trending</span>
+          <span class="trending-sub">Most downloaded builds this week</span>
+        </div>
+        <div class="trending-grid" id="trendingGrid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Mod Catalog</h2>
+            <p class="section-desc">Explore showcase builds with transparent version info, mod highlights, and download options.</p>
+          </div>
+          <div class="catalog-meta">
+            <span class="results-count" id="resultsCount">Showing 12 mods</span>
+          </div>
+        </div>
+
+        <!-- Filter & Controls Toolbar -->
+        <div class="toolbar">
+          <div class="filter-pills" id="categoryFilters" role="tablist" aria-label="Filter by category">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="toolbar-right">
+            <label class="select-wrap" aria-label="Sort mods">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+              <select id="sortSelect">
+                <option value="popular">Most Popular</option>
+                <option value="recent">Recently Updated</option>
+                <option value="rating">Highest Rated</option>
+                <option value="name">Name (A–Z)</option>
+              </select>
+            </label>
+
+            <div class="view-toggle" role="group" aria-label="Layout view">
+              <button type="button" class="view-btn active" id="viewGridBtn" aria-label="Grid view" title="Grid view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              </button>
+              <button type="button" class="view-btn" id="viewListBtn" aria-label="List view" title="List view">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mods Grid -->
+        <div class="mods-grid" id="modsContainer">
+          <!-- Cards populated dynamically by app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+          </div>
+          <h3>No matching mods found</h3>
+          <p>Try a different keyword or reset your active filters.</p>
+          <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Updates Section -->
+    <section class="section section-alt" id="updates">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Latest Releases</h2>
+            <p class="section-desc">Fresh version drops and changelog notes from the XV Mods catalog.</p>
+          </div>
+        </div>
+
+        <div class="updates-list" id="updatesList">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Request a Mod Section -->
+    <section class="section" id="request">
+      <div class="container">
+        <div class="request-card">
+          <div class="request-copy">
+            <span class="pill pill-accent">Community Requests</span>
+            <h2>Missing an App Mod?</h2>
+            <p>
+              Submit a request with the app name, desired version, and mod features you want. Requests are saved locally in this demo—connect the form to Formspree, Supabase, or your backend when deploying.
+            </p>
+            <div class="request-perks">
+              <div><span class="check-dot">&#10003;</span> Fast review &amp; changelog tracking</div>
+              <div><span class="check-dot">&#10003;</span> Easy JSON/JS catalog management in <code>mods.js</code></div>
+              <div><span class="check-dot">&#10003;</span> Ready for custom mirror URLs &amp; checksums</div>
+            </div>
+          </div>
+
+          <form class="request-form" id="requestForm">
+            <div class="form-row">
+              <label for="reqAppName">App Name *</label>
+              <input type="text" id="reqAppName" required placeholder="e.g. PixelTune Studio" />
+            </div>
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="reqVersion">Version (optional)</label>
+                <input type="text" id="reqVersion" placeholder="e.g. v3.2.0" />
+              </div>
+              <div class="form-row">
+                <label for="reqCategory">Category</label>
+                <select id="reqCategory">
+                  <option value="Media & Audio">Media &amp; Audio</option>
+                  <option value="Photo & Video">Photo &amp; Video</option>
+                  <option value="Productivity">Productivity</option>
+                  <option value="Customization">Customization</option>
+                  <option value="Utilities">Utilities</option>
+                  <option value="Games">Games</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="reqFeatures">Requested Mod Features *</label>
+              <textarea id="reqFeatures" rows="3" required placeholder="AMOLED dark mode, cleaner UI, custom presets..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Submit Mod Request</button>
+            <p class="form-footnote" id="savedRequestsNote"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-alt" id="faq">
+      <div class="container faq-container">
+        <div class="section-head center">
+          <div>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-desc">Everything you need to know about using and customizing XV Mods.</p>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <details class="faq-item" open>
+            <summary>How do I add my own apps and real download links?</summary>
+            <p>Open <code>mods.js</code> and edit or append objects inside <code>MODS_DATA</code>. Each item has fields for <code>name</code>, <code>version</code>, <code>size</code>, <code>features</code>, <code>changelog</code>, <code>sha256</code>, and <code>downloadUrl</code> (plus backup mirrors).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are these sample download buttons live files?</summary>
+            <p>No—this starter template ships with fictional sample app entries and a demo download progress dialog. Replace each entry's <code>downloadUrl</code> with your own hosted, authorized build link before publishing.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do visitors verify downloaded files?</summary>
+            <p>Every detail modal includes a dedicated SHA-256 checksum row with one-click copy so users can confirm file integrity after downloading.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does XV Mods work smoothly on mobile devices?</summary>
+            <p>Yes. The layout, search modal, category pills, grid/list switcher, saved drawer, and download dialog are all responsive and touch-friendly.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark brand-mark-sm" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="url(#xvGrad)" />
+              <path d="M9 11L14.5 25M14.5 11L9 25M18 11L22.5 25L27 11" stroke="#08101A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-text">XV <span>Mods</span></span>
+        </a>
+        <p class="footer-disclaimer">
+          Modern showcase &amp; download hub template. Sample listings are placeholders—only publish authorized builds you own or have permission to distribute.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Explore</h4>
+          <a href="#catalog">All Mods</a>
+          <a href="#updates">Latest Updates</a>
+          <a href="#request">Request a Mod</a>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <a href="#faq">FAQ</a>
+          <a href="#catalog" id="footerSavedLink">Saved Mods</a>
+          <a href="#top">Back to Top</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 XV Mods. Built as a customizable static frontend.</span>
+      <span class="mono">Template v1.0</span>
+    </div>
+  </footer>
+
+  <!-- App Detail Modal -->
+  <div class="modal-backdrop hidden" id="detailModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal detail-modal" id="detailModal">
+      <button type="button" class="modal-close" id="closeDetailModal" aria-label="Close modal">&times;</button>
+      <div id="detailModalContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Download Simulation Modal -->
+  <div class="modal-backdrop hidden" id="downloadModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="downloadModalTitle">
+    <div class="modal download-modal">
+      <button type="button" class="modal-close" id="closeDownloadModal" aria-label="Close download dialog">&times;</button>
+      <div id="downloadModalContent">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved Mods Drawer -->
+  <div class="drawer-backdrop hidden" id="savedDrawerBackdrop">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="Saved mods drawer">
+      <div class="drawer-head">
+        <h3>Saved Mods</h3>
+        <button type="button" class="icon-btn" id="closeSavedDrawer" aria-label="Close saved drawer">&times;</button>
+      </div>
+      <div class="drawer-body" id="savedDrawerBody">
+        <!-- Populated dynamically -->
+      </div>
+    </aside>
+  </div>
+
+  <!-- Add / Manage Mods Modal -->
+  <div class="modal-backdrop hidden" id="manageModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
+    <div class="modal manage-modal">
+      <button type="button" class="modal-close" id="closeManageModal" aria-label="Close manage modal">&times;</button>
+      <div class="manage-head">
+        <span class="pill pill-accent">Owner Builder</span>
+        <h2 id="manageModalTitle">Add &amp; Export Mods</h2>
+        <p>Add a new app mod here to preview it live on the site. Click <strong>Export mods.js</strong> to download the updated catalog file and push it to GitHub/Cloudflare.</p>
+      </div>
+
+      <form class="manage-form" id="addModForm">
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="newModName">App Name *</label>
+            <input type="text" id="newModName" required placeholder="e.g. XV Player Pro" />
+          </div>
+          <div class="form-row">
+            <label for="newModCategory">Category *</label>
+            <select id="newModCategory">
+              <option value="Media & Audio">Media &amp; Audio</option>
+              <option value="Photo & Video">Photo &amp; Video</option>
+              <option value="Productivity">Productivity</option>
+              <option value="Customization">Customization</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Games">Games</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label for="newModVersion">Version *</label>
+            <input type="text" id="newModVersion" required placeholder="e.g. v2.1.0" />
+          </div>
+          <div class="form-row">
+            <label for="newModSize">File Size *</label>
+            <input type="text" id="newModSize" required placeholder="e.g. 32.5 MB" />
+          </div>
+          <div class="form-row">
+            <label for="newModPlatform">Platform</label>
+            <input type="text" id="newModPlatform" value="Android 9+" placeholder="Android 9+" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="newModTagline">Short Description *</label>
+          <input type="text" id="newModTagline" required placeholder="Clean one-line summary of what this mod adds..." />
+        </div>
+
+        <div class="form-row">
+          <label for="newModDownloadUrl">Direct Download URL (GitHub Release / Drive / R2)</label>
+          <input type="url" id="newModDownloadUrl" placeholder="https://github.com/..." />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label for="newModTags">Tags (comma separated)</label>
+            <input type="text" id="newModTags" placeholder="AMOLED, No Ads, Fast" />
+          </div>
+          <div class="form-row">
+            <label for="newModSha">SHA-256 Checksum (optional)</label>
+            <input type="text" id="newModSha" placeholder="Optional file hash" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="newModFeatures">Key Features (one per line)</label>
+          <textarea id="newModFeatures" rows="3" placeholder="Ad-free interface&#10;AMOLED dark mode&#10;Custom presets"></textarea>
+        </div>
+
+        <div class="manage-actions">
+          <button type="submit" class="btn btn-primary">Add to Live Preview</button>
+          <button type="button" class="btn btn-secondary" id="exportModsBtn">Export mods.js</button>
+          <button type="button" class="btn btn-ghost" id="resetCustomModsBtn">Clear Added</button>
+        </div>
+        <p class="manage-status" id="manageStatus"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="mods.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
