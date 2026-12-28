@@ -5,8 +5,7 @@
     saved: 'xvmods_saved_ids',
     theme: 'xvmods_theme',
     requests: 'xvmods_requests',
-    view: 'xvmods_view',
-    customMods: 'xvmods_custom_mods'
+    view: 'xvmods_view'
   };
 
   const CATEGORY_ICONS = {
@@ -19,33 +18,6 @@
     'Games': '◆'
   };
 
-  const ICON_PRESETS = {
-    'Media & Audio': {
-      gradient: 'linear-gradient(135deg, #22D3EE 0%, #0A84FF 100%)',
-      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`
-    },
-    'Photo & Video': {
-      gradient: 'linear-gradient(135deg, #FF7A59 0%, #FF9F0A 100%)',
-      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>`
-    },
-    'Customization': {
-      gradient: 'linear-gradient(135deg, #8B5CF6 0%, #D946EF 100%)',
-      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`
-    },
-    'Productivity': {
-      gradient: 'linear-gradient(135deg, #10B981 0%, #30D158 100%)',
-      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`
-    },
-    'Utilities': {
-      gradient: 'linear-gradient(135deg, #3B82F6 0%, #6366F1 100%)',
-      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`
-    },
-    'Games': {
-      gradient: 'linear-gradient(135deg, #FF375F 0%, #FB7185 100%)',
-      svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5Z"/></svg>`
-    }
-  };
-
   const state = {
     category: 'All',
     query: '',
@@ -54,10 +26,6 @@
     view: localStorage.getItem(STORAGE_KEYS.view) || 'grid',
     savedIds: loadJSON(STORAGE_KEYS.saved, []),
     requests: loadJSON(STORAGE_KEYS.requests, []),
-    customMods: loadJSON(STORAGE_KEYS.customMods, []),
-    sessionApkBlobs: {},
-    pendingApkName: '',
-    pendingApkFile: null,
     spotlightIndex: 0,
     cmdIndex: 0,
     cmdMatches: [],
@@ -105,22 +73,14 @@
     savedCountBadge: document.getElementById('savedCountBadge'),
     footerSavedLink: document.getElementById('footerSavedLink'),
     themeToggleBtn: document.getElementById('themeToggleBtn'),
-    openManageBtn: document.getElementById('openManageBtn'),
-    manageModalBackdrop: document.getElementById('manageModalBackdrop'),
-    closeManageModal: document.getElementById('closeManageModal'),
-    addModForm: document.getElementById('addModForm'),
-    exportModsBtn: document.getElementById('exportModsBtn'),
-    resetCustomModsBtn: document.getElementById('resetCustomModsBtn'),
-    manageStatus: document.getElementById('manageStatus'),
     requestForm: document.getElementById('requestForm'),
     savedRequestsNote: document.getElementById('savedRequestsNote'),
     toastContainer: document.getElementById('toastContainer'),
     mbSearchBtn: document.getElementById('mbSearchBtn'),
-    mbSavedBtn: document.getElementById('mbSavedBtn'),
-    mbAddBtn: document.getElementById('mbAddBtn')
+    mbSavedBtn: document.getElementById('mbSavedBtn')
   };
 
-  function getAllMods() { return [...state.customMods, ...MODS_DATA]; }
+  function getAllMods() { return MODS_DATA; }
   function getCategories() { return ['All', ...new Set(getAllMods().map((m) => m.category))]; }
   function getFeaturedMods() {
     const f = getAllMods().filter((m) => m.featured);
@@ -162,7 +122,6 @@
     }, 2800);
   }
 
-  // Morphing Liquid Glass Lens on Floating Navbar
   function moveNavLens(targetLink) {
     if (!els.navCapsule || !els.navLens || !targetLink) return;
     if (window.getComputedStyle(els.navCapsule).display === 'none') return;
@@ -212,11 +171,7 @@
       .map((_, i) => `<button type="button" class="spotlight-dot ${i === idx ? 'active' : ''}" data-spotlight-idx="${i}" aria-label="Featured mod ${i + 1}"></button>`)
       .join('');
 
-    if (els.spotlightGlow) {
-      els.spotlightGlow.style.background = mod.gradient;
-    }
-
-    const highlightFeature = mod.features?.[0] || mod.tagline;
+    if (els.spotlightGlow) els.spotlightGlow.style.background = mod.gradient;
 
     els.spotlightCard.innerHTML = `
       <div class="spotlight-top">
@@ -241,7 +196,7 @@
       <div class="spotlight-preview">
         <div class="preview-copy">
           <small>Mod Highlight</small>
-          <p>${escapeHtml(highlightFeature)}</p>
+          <p>${escapeHtml(mod.features?.[0] || mod.tagline)}</p>
         </div>
         <div class="preview-wave" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
@@ -262,8 +217,7 @@
   function renderTrending() {
     const top3 = [...getAllMods()].sort((a, b) => (b.downloads || 0) - (a.downloads || 0)).slice(0, 3);
     els.trendingGrid.innerHTML = top3
-      .map(
-        (mod, i) => `
+      .map((mod, i) => `
         <div class="glass-surface trending-card" data-detail-id="${escapeHtml(mod.id)}">
           <span class="trend-rank">#${i + 1}</span>
           <div class="app-icon-sm" style="background:${mod.gradient}">${mod.iconSvg}</div>
@@ -273,8 +227,7 @@
           </div>
           <button type="button" class="glass-btn glass-btn--sm" data-download-id="${escapeHtml(mod.id)}">Get</button>
         </div>
-      `
-      )
+      `)
       .join('');
   }
 
@@ -368,7 +321,6 @@
             <div class="mod-body">
               <p class="mod-desc">${escapeHtml(mod.tagline)}</p>
               <div class="mod-tags">
-                ${mod.isCustom ? '<span class="pill custom-badge">Draft</span>' : ''}
                 ${mod.verified ? '<span class="pill pill-verified">Verified</span>' : ''}
                 ${(mod.tags || []).slice(0, 3).map((t) => `<span class="pill pill-neutral">${escapeHtml(t)}</span>`).join('')}
               </div>
@@ -390,8 +342,7 @@
   function renderUpdates() {
     const latest = [...getAllMods()].sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 5);
     els.updatesList.innerHTML = latest
-      .map(
-        (mod) => `
+      .map((mod) => `
         <div class="glass-surface update-row" data-detail-id="${escapeHtml(mod.id)}">
           <div class="app-icon-sm" style="background:${mod.gradient}">${mod.iconSvg}</div>
           <div class="update-info">
@@ -405,23 +356,10 @@
           <span class="update-date">${formatDate(mod.updated)}</span>
           <button type="button" class="glass-btn glass-btn--sm" data-download-id="${escapeHtml(mod.id)}">Get</button>
         </div>
-      `
-      )
+      `)
       .join('');
   }
 
-  function refreshAll() {
-    renderStats();
-    renderSpotlight();
-    renderTrending();
-    renderCategories();
-    renderMods();
-    renderUpdates();
-    updateSavedBadge();
-    updateManageStatus();
-  }
-
-  // Spotlight Command Palette
   function renderCmdResults(query = '') {
     const q = query.trim().toLowerCase();
     const matches = getAllMods()
@@ -436,8 +374,7 @@
     }
 
     els.cmdResults.innerHTML = matches
-      .map(
-        (mod, i) => `
+      .map((mod, i) => `
         <button type="button" class="cmd-item ${i === 0 ? 'selected' : ''}" data-cmd-id="${escapeHtml(mod.id)}">
           <div class="app-icon-sm" style="background:${mod.gradient}">${mod.iconSvg}</div>
           <div class="cmd-item-info">
@@ -446,8 +383,7 @@
           </div>
           <span class="pill pill-mod">${escapeHtml(mod.version)}</span>
         </button>
-      `
-      )
+      `)
       .join('');
   }
 
@@ -461,12 +397,11 @@
   function closeCmdPalette() { els.cmdBackdrop.classList.add('hidden'); restoreBodyScroll(); }
 
   function restoreBodyScroll() {
-    const anyOpen = [els.cmdBackdrop, els.detailModalBackdrop, els.downloadModalBackdrop, els.manageModalBackdrop]
+    const anyOpen = [els.cmdBackdrop, els.detailModalBackdrop, els.downloadModalBackdrop]
       .some((el) => el && !el.classList.contains('hidden'));
     if (!anyOpen) document.body.style.overflow = '';
   }
 
-  // Detail Modal
   function openDetailModal(id) {
     const mod = getAllMods().find((m) => m.id === id);
     if (!mod) return;
@@ -482,7 +417,6 @@
             <h2 id="detailModalTitle">${escapeHtml(mod.name)}</h2>
             <div class="detail-badges">
               <span class="pill pill-mod">${escapeHtml(mod.version)}</span>
-              ${mod.isCustom ? '<span class="pill custom-badge">Local Draft</span>' : ''}
               ${mod.verified ? '<span class="pill pill-verified">SHA-256 Ready</span>' : ''}
               <span class="pill pill-neutral">${escapeHtml(mod.category)}</span>
             </div>
@@ -533,14 +467,12 @@
 
       <div class="tab-panel" data-tab-panel="changelog">
         <div class="changelog-list">
-          ${(mod.changelog || [{ version: mod.version, date: mod.updated, note: 'Initial showcase entry.' }])
-            .map(
-              (entry) => `
+          ${(mod.changelog || [{ version: mod.version, date: mod.updated, note: 'Initial release.' }])
+            .map((entry) => `
               <div class="changelog-item">
                 <div class="changelog-head"><strong>${escapeHtml(entry.version)}</strong><span style="color:var(--text-dim)">${formatDate(entry.date)}</span></div>
                 <p>${escapeHtml(entry.note)}</p>
-              </div>`
-            )
+              </div>`)
             .join('')}
         </div>
       </div>
@@ -572,19 +504,16 @@
 
   function closeDetailModal() { els.detailModalBackdrop.classList.add('hidden'); restoreBodyScroll(); }
 
-  // Download Modal
   function openDownloadModal(id) {
     const mod = getAllMods().find((m) => m.id === id);
     if (!mod) return;
     if (state.dlTimer) clearInterval(state.dlTimer);
 
     const hasRealPrimary = isRealUrl(mod.downloadUrl);
-    const localBlobUrl = state.sessionApkBlobs[mod.id] || null;
-    const activeDownloadUrl = localBlobUrl || (hasRealPrimary ? mod.downloadUrl : null);
     const dlAttrName = mod.apkFileName || `${slugify(mod.name)}-${mod.version}.apk`;
     const mirrors = (mod.mirrors && mod.mirrors.length)
       ? mod.mirrors
-      : [{ name: 'Direct Download', speed: activeDownloadUrl ? (localBlobUrl ? 'Local APK' : 'Live Link') : 'Placeholder', url: activeDownloadUrl || '#demo-download' }];
+      : [{ name: 'Direct Download', speed: hasRealPrimary ? 'Live APK' : 'Coming Soon', url: mod.downloadUrl || '#demo-download' }];
 
     els.downloadModalContent.innerHTML = `
       <div class="detail-header" style="margin-bottom:0.85rem;">
@@ -594,12 +523,11 @@
           <div class="detail-badges">
             <span class="pill pill-mod">${escapeHtml(mod.version)}</span>
             <span class="pill pill-neutral">${escapeHtml(mod.size)}</span>
-            ${localBlobUrl ? '<span class="pill pill-verified">Session APK Ready</span>' : ''}
           </div>
         </div>
       </div>
       <div class="dl-progress-track"><div class="dl-progress-fill" id="dlProgressFill"></div></div>
-      <div class="dl-status" id="dlStatus">Preparing secure download link...</div>
+      <div class="dl-status" id="dlStatus">Preparing download link...</div>
       <div class="mirror-list">
         ${mirrors
           .map((mirror) => isRealUrl(mirror.url)
@@ -609,13 +537,13 @@
               </a>`
             : `<button type="button" class="mirror-btn" data-mirror-name="${escapeHtml(mirror.name)}">
                 <span>${escapeHtml(mirror.name)}</span>
-                <span class="pill pill-accent">${escapeHtml(mirror.speed || 'Demo')}</span>
+                <span class="pill pill-accent">${escapeHtml(mirror.speed || 'Soon')}</span>
               </button>`)
           .join('')}
       </div>
-      ${activeDownloadUrl
-        ? `<div style="margin-top:0.9rem;"><a class="magic-btn btn-block" href="${escapeHtml(activeDownloadUrl)}" ${localBlobUrl ? `download="${escapeHtml(dlAttrName)}"` : `target="_blank" rel="noopener noreferrer" download="${escapeHtml(dlAttrName)}"`}>Download ${escapeHtml(dlAttrName)}</a></div>`
-        : `<div class="demo-notice">Demo placeholder: Drop your <code>.apk</code> in <strong>+ Add Mod</strong> to auto-fill SHA-256 &amp; size, and attach your GitHub Releases / R2 URL.</div>`}
+      ${hasRealPrimary
+        ? `<div style="margin-top:0.9rem;"><a class="magic-btn btn-block" href="${escapeHtml(mod.downloadUrl)}" target="_blank" rel="noopener noreferrer" download="${escapeHtml(dlAttrName)}">Download ${escapeHtml(dlAttrName)}</a></div>`
+        : `<div class="demo-notice">Download link will be available soon. Check back shortly!</div>`}
     `;
 
     els.downloadModalBackdrop.classList.remove('hidden');
@@ -632,9 +560,9 @@
         if (progress < 45) status.textContent = `Checking package metadata... ${progress}%`;
         else if (progress < 100) status.textContent = `Verifying mirror link... ${progress}%`;
         else {
-          status.textContent = activeDownloadUrl
+          status.textContent = hasRealPrimary
             ? 'Ready! Click Download below to grab the APK.'
-            : 'Ready! Replace this placeholder URL in mods.js to go live.';
+            : 'Showcase preview build — live link coming soon.';
           clearInterval(state.dlTimer);
           state.dlTimer = null;
         }
@@ -648,29 +576,6 @@
     restoreBodyScroll();
   }
 
-  // Manage Modal
-  function openManageModal() { updateManageStatus(); els.manageModalBackdrop.classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
-  function closeManageModal() { els.manageModalBackdrop.classList.add('hidden'); restoreBodyScroll(); }
-  function updateManageStatus() {
-    const count = state.customMods.length;
-    els.manageStatus.textContent = count > 0
-      ? `${count} draft mod${count === 1 ? '' : 's'} added in browser preview. Click "Export mods.js" to publish permanently.`
-      : '';
-  }
-
-  function exportModsFile() {
-    const cleanList = getAllMods().map(({ isCustom, ...rest }) => rest);
-    const content = `/**\n * XV Mods — App Mod Catalog\n * Exported on ${new Date().toISOString().slice(0, 10)}\n */\n\nconst MODS_DATA = ${JSON.stringify(cleanList, null, 2)};\n`;
-    const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'mods.js';
-    document.body.appendChild(a); a.click(); a.remove();
-    URL.revokeObjectURL(url);
-    showToast('Exported mods.js! Replace it in your repo to publish.', 'success');
-  }
-
-  // Bookmarks
   function toggleSaveMod(id) {
     const idx = state.savedIds.indexOf(id);
     if (idx === -1) { state.savedIds.push(id); showToast('Added to Saved Mods', 'success'); }
@@ -681,11 +586,13 @@
     renderSavedDrawer();
     if (!els.detailModalBackdrop.classList.contains('hidden')) openDetailModal(id);
   }
+
   function updateSavedBadge() {
     const c = state.savedIds.length;
     els.savedCountBadge.textContent = String(c);
     els.savedCountBadge.classList.toggle('hidden', c === 0);
   }
+
   function renderSavedDrawer() {
     const all = getAllMods();
     if (!state.savedIds.length) {
@@ -713,7 +620,7 @@
 
   function updateRequestsNote() {
     els.savedRequestsNote.textContent = state.requests.length
-      ? `${state.requests.length} request${state.requests.length === 1 ? '' : 's'} saved locally in your browser.`
+      ? `${state.requests.length} request${state.requests.length === 1 ? '' : 's'} submitted locally.`
       : '';
   }
 
@@ -763,16 +670,13 @@
     els.headerSearchBtn.addEventListener('click', openCmdPalette);
     els.mbSearchBtn?.addEventListener('click', openCmdPalette);
     els.mbSavedBtn?.addEventListener('click', openSavedDrawer);
-    els.mbAddBtn?.addEventListener('click', openManageModal);
 
-    // Move floating lens on nav click / hover
     document.querySelectorAll('.nav-link').forEach((link) => {
       link.addEventListener('mouseenter', () => moveNavLens(link));
       link.addEventListener('click', () => setActiveNav(link.getAttribute('data-nav')));
     });
     els.navCapsule?.addEventListener('mouseleave', () => moveNavLens(document.querySelector('.nav-link.active')));
 
-    // Command palette
     els.cmdInput.addEventListener('input', (e) => renderCmdResults(e.target.value));
     els.cmdBackdrop.addEventListener('click', (e) => { if (e.target === els.cmdBackdrop) closeCmdPalette(); });
     els.cmdInput.addEventListener('keydown', (e) => {
@@ -795,83 +699,12 @@
       }
     });
 
-    // Cursor light-refraction glow on glass cards
     els.modsContainer.addEventListener('pointermove', (e) => {
       const card = e.target.closest('.mod-card');
       if (!card) return;
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${e.clientX - r.left}px`);
       card.style.setProperty('--my', `${e.clientY - r.top}px`);
-    });
-
-    // Manage Modal
-    els.openManageBtn.addEventListener('click', openManageModal);
-    els.closeManageModal.addEventListener('click', closeManageModal);
-    els.manageModalBackdrop.addEventListener('click', (e) => { if (e.target === els.manageModalBackdrop) closeManageModal(); });
-
-    els.addModForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('newModName').value.trim();
-      const category = document.getElementById('newModCategory').value;
-      const version = document.getElementById('newModVersion').value.trim();
-      const size = document.getElementById('newModSize').value.trim();
-      const platform = document.getElementById('newModPlatform').value.trim() || 'Android 9+';
-      const tagline = document.getElementById('newModTagline').value.trim();
-      const rawUrl = document.getElementById('newModDownloadUrl').value.trim();
-      const tagsRaw = document.getElementById('newModTags').value.trim();
-      const sha256 = document.getElementById('newModSha').value.trim() || 'Add checksum before publishing';
-      const featuresRaw = document.getElementById('newModFeatures').value.trim();
-      if (!name || !version || !size || !tagline) return;
-
-      const preset = ICON_PRESETS[category] || ICON_PRESETS['Utilities'];
-      const downloadUrl = isRealUrl(rawUrl) ? rawUrl : '#demo-download';
-      const today = new Date().toISOString().slice(0, 10);
-
-      const newId = slugify(name) + '-' + String(Date.now()).slice(-4);
-      if (state.pendingApkFile) {
-        state.sessionApkBlobs[newId] = URL.createObjectURL(state.pendingApkFile);
-      }
-
-      state.customMods.unshift({
-        id: newId,
-        name, tagline, category, version, size, platform,
-        apkFileName: state.pendingApkName || `${slugify(name)}-${version}.apk`,
-        packageId: `com.xvmods.${slugify(name).replace(/-/g, '')}`,
-        updated: today, downloads: 1, rating: 5.0, featured: true,
-        verified: Boolean(sha256 && sha256 !== 'Add checksum before publishing'),
-        isCustom: true,
-        gradient: preset.gradient, iconSvg: preset.svg,
-        tags: tagsRaw ? tagsRaw.split(',').map((t) => t.trim()).filter(Boolean) : [category.split(' ')[0], 'APK'],
-        features: featuresRaw ? featuresRaw.split('\n').map((f) => f.trim()).filter(Boolean) : [tagline],
-        changelog: [{ version, date: today, note: 'Initial release added to XV Mods.' }],
-        sha256, downloadUrl,
-        mirrors: [{ name: 'Direct Download', speed: isRealUrl(downloadUrl) ? 'Live APK' : (state.pendingApkFile ? 'Local Test APK' : 'Placeholder'), url: downloadUrl }]
-      });
-
-      state.pendingApkFile = null;
-      state.pendingApkName = '';
-      const dz = document.getElementById('apkDropzone');
-      if (dz) dz.classList.remove('ready');
-      const dt = document.getElementById('apkDropTitle');
-      const ds = document.getElementById('apkDropSub');
-      if (dt) dt.textContent = 'Drop your .apk file here (or click to browse)';
-      if (ds) ds.textContent = 'Auto-fills filename, size & real SHA-256 checksum locally in your browser.';
-
-      saveJSON(STORAGE_KEYS.customMods, state.customMods);
-      state.spotlightIndex = 0;
-      els.addModForm.reset();
-      document.getElementById('newModPlatform').value = 'Android 9+';
-      refreshAll();
-      showToast(`Added "${name}" to live preview!`, 'success');
-    });
-
-    els.exportModsBtn.addEventListener('click', exportModsFile);
-    els.resetCustomModsBtn.addEventListener('click', () => {
-      if (!state.customMods.length) return showToast('No local draft mods to clear');
-      state.customMods = [];
-      saveJSON(STORAGE_KEYS.customMods, []);
-      refreshAll();
-      showToast('Cleared local draft mods');
     });
 
     const syncSearch = (val) => {
@@ -938,7 +771,7 @@
         return;
       }
       const mirrorBtn = e.target.closest('[data-mirror-name]');
-      if (mirrorBtn) { showToast(`${mirrorBtn.getAttribute('data-mirror-name')} is a placeholder — add your URL via + Add Mod`); return; }
+      if (mirrorBtn) { showToast(`${mirrorBtn.getAttribute('data-mirror-name')} is coming soon.`); return; }
       const saveBtn = e.target.closest('[data-save-id]');
       if (saveBtn) { e.stopPropagation(); toggleSaveMod(saveBtn.getAttribute('data-save-id')); return; }
       const dlBtn = e.target.closest('[data-download-id]');
@@ -966,128 +799,17 @@
 
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdPalette(); }
-      else if (e.key === 'Escape') { closeCmdPalette(); closeDownloadModal(); closeDetailModal(); closeManageModal(); closeSavedDrawer(); }
+      else if (e.key === 'Escape') { closeCmdPalette(); closeDownloadModal(); closeDetailModal(); closeSavedDrawer(); }
     });
   }
 
-  function checkDeepLink() {
-    const modId = new URLSearchParams(window.location.search).get('mod');
-    if (modId && getAllMods().some((m) => m.id === modId)) openDetailModal(modId);
-  }
-
-  function startSpotlightTimer() {
-    setInterval(() => {
-      const f = getFeaturedMods();
-      if (
-        f.length > 1 && !document.hidden &&
-        els.detailModalBackdrop.classList.contains('hidden') &&
-        els.manageModalBackdrop.classList.contains('hidden') &&
-        els.cmdBackdrop.classList.contains('hidden')
-      ) {
-        state.spotlightIndex = (state.spotlightIndex + 1) % f.length;
-        renderSpotlight();
-      }
-    }, 6500);
-  }
-
-  initTheme();
-  refreshAll();
-  updateRequestsNote();
-  bindEvents();
-  initScrollEffects();
-  initMarquee();
-  initParticles();
-  init3DTiltAndParallax();
-  animateCounters();
-  checkDeepLink();
-  startSpotlightTimer();
-  requestAnimationFrame(() => moveNavLens(document.querySelector('.nav-link.active')));
-
-  // Showcase Add button
-  document.getElementById('showcaseAddBtn')?.addEventListener('click', openManageModal);
-
-  // Manage Modal tabs + Real APK Drag-and-Drop SHA-256 Analyzer
-  document.addEventListener('click', (e) => {
-    const mTab = e.target.closest('[data-manage-tab]');
-    if (!mTab) return;
-    const key = mTab.getAttribute('data-manage-tab');
-    document.querySelectorAll('[data-manage-tab]').forEach((b) => b.classList.toggle('active', b === mTab));
-    document.querySelectorAll('[data-manage-panel]').forEach((p) => p.classList.toggle('active', p.getAttribute('data-manage-panel') === key));
-  });
-
-  const apkDropzone = document.getElementById('apkDropzone');
-  const apkFileInput = document.getElementById('apkFileInput');
-  const formatBytes = (bytes) => {
-    if (bytes >= 1024 * 1024 * 1024) return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
-    if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
-    return Math.max(1, Math.round(bytes / 1024)) + ' KB';
-  };
-
-  async function handleApkFile(file) {
-    if (!file) return;
-    const titleEl = document.getElementById('apkDropTitle');
-    const subEl = document.getElementById('apkDropSub');
-    state.pendingApkFile = file;
-    state.pendingApkName = file.name;
-
-    const cleanName = file.name.replace(/\.(apk|xapk|apks|zip)$/i, '');
-    const verMatch = cleanName.match(/v?\d+\.\d+(?:\.\d+)?/i);
-    const nameInput = document.getElementById('newModName');
-    const verInput = document.getElementById('newModVersion');
-    const sizeInput = document.getElementById('newModSize');
-    const shaInput = document.getElementById('newModSha');
-
-    if (sizeInput) sizeInput.value = formatBytes(file.size);
-    if (nameInput && !nameInput.value.trim()) {
-      nameInput.value = cleanName.replace(/[-_.]?v?\d+\.\d+(?:\.\d+)?/gi, '').replace(/[-_]+/g, ' ').trim() || cleanName;
-    }
-    if (verInput && !verInput.value.trim()) {
-      verInput.value = verMatch ? (verMatch[0].startsWith('v') ? verMatch[0] : 'v' + verMatch[0]) : 'v1.0.0';
-    }
-
-    if (titleEl) titleEl.textContent = `Analyzing ${file.name} (${formatBytes(file.size)})...`;
-    if (subEl) subEl.textContent = 'Computing real SHA-256 checksum locally...';
-
-    try {
-      if (window.crypto?.subtle && file.size <= 350 * 1024 * 1024) {
-        const buf = await file.arrayBuffer();
-        const digest = await crypto.subtle.digest('SHA-256', buf);
-        const hex = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('');
-        if (shaInput) shaInput.value = hex;
-        if (subEl) subEl.textContent = `SHA-256 ready! Paste a GitHub Releases / R2 URL below for public downloads.`;
-      } else {
-        if (subEl) subEl.textContent = 'Size filled! Large file skipped local hash — paste SHA-256 manually if needed.';
-      }
-      apkDropzone?.classList.add('ready');
-      if (titleEl) titleEl.textContent = `Ready: ${file.name} (${formatBytes(file.size)})`;
-      showToast('APK analyzed — size & SHA-256 auto-filled!', 'success');
-    } catch {
-      if (subEl) subEl.textContent = 'Could not hash locally; file size & name filled.';
-    }
-  }
-
-  if (apkDropzone && apkFileInput) {
-    apkDropzone.addEventListener('click', () => apkFileInput.click());
-    apkDropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apkFileInput.click(); } });
-    apkFileInput.addEventListener('change', () => handleApkFile(apkFileInput.files?.[0]));
-    apkDropzone.addEventListener('dragover', (e) => { e.preventDefault(); apkDropzone.classList.add('dragover'); });
-    apkDropzone.addEventListener('dragleave', () => apkDropzone.classList.remove('dragover'));
-    apkDropzone.addEventListener('drop', (e) => {
-      e.preventDefault();
-      apkDropzone.classList.remove('dragover');
-      handleApkFile(e.dataTransfer?.files?.[0]);
-    });
-  }
-
-  // Infinite showcase marquee
   function initMarquee() {
     const items = [
-      'Liquid Glass UI v5',
+      'Liquid Glass UI',
       'SHA-256 Verified Builds',
       'AMOLED Dark Themes',
       '120Hz Gaming Presets',
       'Direct Fast Mirrors',
-      'No-Code + Add Mod',
       'PixelTune Studio',
       'NovaGrid Launcher',
       'LensCraft Camera',
@@ -1099,49 +821,35 @@
     if (g1 && g2) { g1.innerHTML = html; g2.innerHTML = html; }
   }
 
-  // Ambient 60fps floating bokeh particles
   function initParticles() {
     const canvas = document.getElementById('particleCanvas');
     if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = canvas.getContext('2d');
     let w = 0, h = 0;
-    const resize = () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    };
+    const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
     resize();
     window.addEventListener('resize', resize, { passive: true });
-
     const colors = ['rgba(34,211,238,', 'rgba(10,132,255,', 'rgba(167,139,250,', 'rgba(255,255,255,'];
     const dots = Array.from({ length: 34 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: Math.random() * 2.2 + 0.8,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: -Math.random() * 0.35 - 0.08,
-      a: Math.random() * 0.45 + 0.15,
-      c: colors[Math.floor(Math.random() * colors.length)]
+      x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 0.8,
+      vx: (Math.random() - 0.5) * 0.25, vy: -Math.random() * 0.35 - 0.08,
+      a: Math.random() * 0.45 + 0.15, c: colors[Math.floor(Math.random() * colors.length)]
     }));
-
     const tick = () => {
       ctx.clearRect(0, 0, w, h);
       for (const d of dots) {
-        d.x += d.vx;
-        d.y += d.vy;
+        d.x += d.vx; d.y += d.vy;
         if (d.y < -10) { d.y = h + 10; d.x = Math.random() * w; }
         if (d.x < -10) d.x = w + 10;
         if (d.x > w + 10) d.x = -10;
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = `${d.c}${d.a})`;
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `${d.c}${d.a})`; ctx.fill();
       }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
 
-  // Interactive 3D perspective tilt + parallax on 3D renders
   function init3DTiltAndParallax() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const parallaxEls = document.querySelectorAll('[data-parallax]');
@@ -1153,7 +861,6 @@
         el.style.transform = `translate3d(${cx * factor * 900}px, ${cy * factor * 650}px, 0)`;
       });
     }, { passive: true });
-
     const bindTilt = (selector, maxDeg) => {
       document.addEventListener('pointermove', (e) => {
         const card = e.target.closest(selector);
@@ -1169,14 +876,12 @@
         card.style.transform = '';
       });
     };
-
     bindTilt('.spotlight-card', 7);
     bindTilt('.showcase-visual', 10);
     bindTilt('.bento-card', 8);
     bindTilt('.mod-card', 6);
   }
 
-  // Smooth hero stat counter roll-up
   function animateCounters() {
     const mods = getAllMods();
     const totalMods = mods.length;
@@ -1192,4 +897,42 @@
     };
     requestAnimationFrame(step);
   }
+
+  function checkDeepLink() {
+    const modId = new URLSearchParams(window.location.search).get('mod');
+    if (modId && getAllMods().some((m) => m.id === modId)) openDetailModal(modId);
+  }
+
+  function startSpotlightTimer() {
+    setInterval(() => {
+      const f = getFeaturedMods();
+      if (
+        f.length > 1 && !document.hidden &&
+        els.detailModalBackdrop.classList.contains('hidden') &&
+        els.cmdBackdrop.classList.contains('hidden')
+      ) {
+        state.spotlightIndex = (state.spotlightIndex + 1) % f.length;
+        renderSpotlight();
+      }
+    }, 6500);
+  }
+
+  initTheme();
+  renderStats();
+  renderSpotlight();
+  renderTrending();
+  renderCategories();
+  renderMods();
+  renderUpdates();
+  updateSavedBadge();
+  updateRequestsNote();
+  bindEvents();
+  initScrollEffects();
+  initMarquee();
+  initParticles();
+  init3DTiltAndParallax();
+  animateCounters();
+  checkDeepLink();
+  startSpotlightTimer();
+  requestAnimationFrame(() => moveNavLens(document.querySelector('.nav-link.active')));
 })();
